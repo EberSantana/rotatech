@@ -269,7 +269,7 @@ function vDados(){const n=COLS.reduce((s,c)=>s+Object.keys(S[c]).length,0);
 
 function vRadar(){const all=Object.entries(OPS).map(([id,v])=>({...v,id}));
  const hojeD=new Date(),hoje=hojeD.toISOString().slice(0,10),novoLim=new Date(hojeD-8*864e5).toISOString().slice(0,10);
- const match=(o,k)=>k==='foco'?!!o.grupo:k==='outros'?!o.grupo:o.grupo===k;
+ const match=(o,k)=>k==='foco'?!!o.grupo:k==='outros'?!o.grupo:k==='hack'?o.tipo==='hackathon':k==='todos'?true:o.grupo===k;
  const f=all.filter(o=>match(o,regF)&&(!tipoF||(o.niveis||[]).includes(tipoF))).sort((a,b)=>(a.ordem||'9').localeCompare(b.ordem||'9'));
  const cnt=k=>all.filter(o=>match(o,k)).length;
  const chip=(k,l)=>`<button class="pill ${regF===k?'on':''}" data-a="regF" data-k="${k}" aria-pressed="${regF===k}">${l} (${cnt(k)})</button>`;
@@ -289,9 +289,9 @@ function vRadar(){const all=Object.entries(OPS).map(([id,v])=>({...v,id}));
  const lab=i=>{const k=k0+i;return MESES[k%12]+(k%12===0||i===0?' '+String(Math.floor(k/12)).slice(2):'')};
  const st=MON?`Última varredura: ${esc(fmt(MON.ultima||''))}${MON.ultima?'/'+esc((MON.ultima||'').slice(0,4)):''}${MON.resumo?' · '+esc(MON.resumo):''}`:(mode==='db'?'Aguardando a primeira varredura.':'Nenhuma oportunidade carregada ainda.');
  if(!all.length)return`<div class="card empty"><h2>Radar de oportunidades</h2><p>${opsLoaded||mode!=='db'?st:'Carregando oportunidades…'}</p></div>`;
- return`<div class="row sp"><div><h2>OBI, Space Apps e bootcamps on-line</h2><p class="sm mut" style="margin:6px 0 0">${st}</p></div>
+ return`<div class="row sp"><div><h2>Hackathons, OBI e bootcamps</h2><p class="sm mut" style="margin:6px 0 0">${st}</p></div>
  <select style="width:auto" id="tipoF" aria-label="Nível"><option value="">Todos os níveis</option>${Object.entries(NIV).map(([k,l])=>`<option value="${k}" ${tipoF===k?'selected':''}>${l}</option>`).join('')}</select></div>
- <div class="chips">${chip('foco','Meu foco')}${chip('obi','OBI')}${chip('spaceapps','NASA Space Apps')}${chip('bootcamp','Bootcamps on-line')}${cnt('outros')?chip('outros','Outros eventos'):''}</div>
+ <div class="chips">${chip('foco','Meu foco')}${chip('hack','Hackathons')}${chip('obi','OBI')}${chip('spaceapps','NASA Space Apps')}${chip('bootcamp','Bootcamps on-line')}${cnt('outros')?chip('outros','Outros eventos'):''}${chip('todos','Todos')}</div>
  <div class="card" style="margin-top:12px"><h3>Próximos 12 meses</h3><div class="mon">${by.map((l,i)=>`<div class="mo"><b>${lab(i)}${l.length?' · '+l.length:''}</b>${l.map(o=>`<span class="${esc(o.tipo)} ${o.situacao==='previsto'?'prev':''}" title="${esc(o.nome)}">${esc(o.nome)}</span>`).join('')}</div>`).join('')}</div>
  <div class="legend"><span><i class="dot" style="background:var(--hack)"></i>Hackathon</span><span><i class="dot" style="background:var(--g)"></i>Bootcamp e outros</span><span>Tracejado: mês estimado pela edição anterior</span></div></div>
  ${grp('Inscrições abertas agora',ab)}${grp('Com data confirmada',cf)}${grp('Previstos',pv,'Ainda sem data oficial: a data vem da última edição. A varredura semanal avisa quando sair o calendário de 2027.')}
