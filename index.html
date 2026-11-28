@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Hackathon e Bootcamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quadro de operações de uma maratona — direto, enérgico, institucional
+   IDEA: o painel de largada/chegada de uma competição: raias, etapas, placar
+   PICTURE: a linha do tempo dos próximos 12 meses em raias, com cada evento como uma faixa
+   COLOUR and TYPE: verde IF dominante, tinta escura, vermelho IF como acento; Archivo + Public Sans
+   LAYOUT: faixa verde no topo, abas, painel com linha do tempo larga e listas em duas colunas */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f1,#0e1310);--panel:light-dark(#ffffff,#161e19);--ink:light-dark(#121814,#e8eee9);
+--mut:light-dark(#5a665e,#9aa89f);--line:light-dark(#dce2db,#28332c);--soft:light-dark(#eaf3eb,#1b2a20);
+--g:#2f9e41;--gd:light-dark(#1d6f2b,#5fd172);--r:light-dark(#c8191e,#ff6b6f);--rs:light-dark(#fdeced,#3a1a1c);
+--boot:light-dark(#1d6f2b,#4cc35f);--hack:light-dark(#c8191e,#ff6b6f);--amb:light-dark(#a86400,#f2b44b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,48px);font-weight:800}h2{font-size:clamp(22px,3vw,30px);font-weight:800}h3{font-size:18px;font-weight:700}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--g);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+header p{margin:8px 0 0;opacity:.92;font-size:17px}
+.sync{font-size:13px;background:rgba(0,0,0,.18);padding:6px 12px;border-radius:99px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:14px 14px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--g)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(28px,4vw,40px)/1 Archivo,sans-serif}
+.kpi span{color:var(--mut);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+/* timeline */
+.tl{position:relative;margin-top:14px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.months div{padding:4px 6px;border-left:1px solid var(--line)}
+.lanes{position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12));padding:8px 0}
+.lane{position:relative;height:40px}
+.bar{position:absolute;top:4px;height:32px;border-radius:8px;color:#fff;font-size:13px;font-weight:600;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;cursor:pointer;text-align:left;font-family:inherit;min-width:10px}
+.bar.hackathon{background:var(--hack)}.bar.bootcamp{background:var(--boot)}
+:root[data-theme=dark] .bar,.bar{color:#fff}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* lists */
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.date{flex:none;width:58px;text-align:center;border-radius:10px;background:var(--soft);padding:6px 0;font:700 13px/1.1 Archivo,sans-serif}
+.date b{display:block;font-size:22px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-hackathon{background:var(--rs);color:var(--hack)}.t-bootcamp{background:var(--soft);color:var(--boot)}
+.t-st{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+.ev{cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px}
+.ev:hover{border-color:var(--g)}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--g);border-radius:99px}
+.meter.low i{background:var(--r)}.meter.mid i{background:var(--amb)}
+/* controls */
+button,.btn{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.pri{background:var(--g);border-color:var(--g);color:#fff}
+.ghost{background:transparent}
+.danger{color:var(--r)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+input,select,textarea{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+label input,label select,label textarea{margin-top:4px;font-weight:400}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{min-height:36px;padding:0 12px;border-radius:99px;font-size:13px}
+.pill.on{background:var(--g);border-color:var(--g);color:#fff}
+.chip{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
+.notas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.notas label{font-size:12px;margin:0}.notas input{min-height:38px;padding:4px 6px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+td input[type=checkbox]{width:22px;height:22px;min-height:0}
+td input[type=number]{width:76px;min-height:36px;text-align:right}
+.scroll{overflow-x:auto}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-top:16px}
+.pod{text-align:center;border-radius:14px 14px 0 0;color:#fff;padding:14px 8px}
+.pod b{display:block;font:800 30px Archivo,sans-serif}
+.p1{background:var(--g);min-height:190px}.p2{background:light-dark(#4f5b53,#3a463e);min-height:150px}.p3{background:var(--r);min-height:120px}
+.xpbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.xpbar i{display:block;height:100%;background:var(--g)}
+.empty{text-align:center;padding:36px 16px;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:20;overflow-y:auto}
+.ov.open{display:flex}
+.modal{background:var(--panel);border-radius:16px;padding:20px;width:min(620px,100%);border:1px solid var(--line)}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.mem{max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.mem label{display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0}.mem input{width:20px;height:20px;min-height:0;margin:0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+.toast.show{opacity:1}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.hide{display:none!important}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:14px}
+.mo{background:var(--soft);border-radius:10px;padding:8px 6px;min-height:96px;font-size:12px;line-height:1.25}
+.mo b{display:block;font:800 13px Archivo,sans-serif;margin-bottom:4px}
+.mo span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;padding-left:6px;border-left:3px solid var(--g)}
+.mo span.hackathon{border-color:var(--hack)}.mo span.prev{opacity:.7;border-left-style:dashed}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.op{display:flex;gap:14px;align-items:flex-start}
+.op .date{width:64px}
+.opl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.new{background:var(--r);color:#fff}
+.lv{background:var(--soft);color:var(--gd)}.lv-superior{background:light-dark(#eceaf6,#24213a);color:light-dark(#3d3580,#b9b2ff)}
+.t-maratona,.t-olimpiada,.t-conferencia{background:light-dark(#fff2dc,#3a2a10);color:var(--amb)}
+@media(max-width:860px){.mon{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:520px){.mon{grid-template-columns:repeat(4,minmax(0,1fr))}.mo{min-height:70px}.mo span:nth-of-type(n+3){display:none}}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.f2,.notas{grid-template-columns:repeat(2,minmax(0,1fr))}.months div{font-size:11px;padding:4px 2px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.meter i,.xpbar i{transition:width .5s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div><h1>Radar Hackathon &amp; Bootcamp</h1>
+  <p>Curso de Informática · IFS Campus Tobias Barreto</p></div>
+  <span class="sync" id="sync">Carregando…</span>
+</div></header>
+<nav><div class="wrap" id="nav">
+  <a href="#radar">Radar</a><a href="#painel">Painel</a><a href="#eventos">Meus eventos</a><a href="#alunos">Alunos</a><a href="#ranking">Ranking</a><a href="#dados">Dados</a>
+</div></nav>
+<main class="band"><div class="wrap" id="view"></div></main>
+<div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<footer class="band sm mut" style="padding-top:0"><div class="wrap">Radar Hackathon &amp; Bootcamp · Curso de Informática do IFS Campus Tobias Barreto · Prof. Eber Santana (<a href="https://www.instagram.com/prof.ebersantana/" target="_blank" rel="noopener">@prof.ebersantana</a>)</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const COLS=['eventos','alunos','equipes','inscricoes'];
+const S={eventos:{},alunos:{},equipes:{},inscricoes:{}};
+let db=null,canWrite=true,mode='local',sel=null,q='',turmaF='',regF='foco',tipoF='';
+const NIV={medio:'Ensino médio / Integrado',subsequente:'Técnico subsequente',superior:'Ensino superior'};
+const GRUPOS={obi:'OBI',spaceapps:'NASA Space Apps',bootcamp:'Bootcamps on-line'};
+let OPS={},MON=null,opsLoaded=false;
+const TIPOS={hackathon:'Hackathon',bootcamp:'Bootcamp',maratona:'Maratona de programação',olimpiada:'Olimpíada',conferencia:'Conferência'};
+const SIT={inscricoes:'Inscrições abertas',confirmado:'Confirmado',previsto:'Previsto'};
+const ETAPAS=[['ideia','Ideação'],['prototipo','Protótipo'],['mvp','MVP'],['pitch','Pitch'],['entrega','Entrega']];
+const NOTAS=[['inovacao','Inovação'],['tecnica','Técnica'],['impacto','Impacto'],['apres','Pitch']];
+const STATUS={planejado:'Planejado',inscricoes:'Inscrições abertas',andamento:'Em andamento',concluido:'Concluído'};
+const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const NIVEIS=[[0,'Iniciante'],[100,'Explorador'],[250,'Construtor'],[450,'Hacker'],[700,'Lenda']];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const arr=c=>Object.entries(S[c]).map(([id,v])=>({...v,id}));
+const fmt=d=>{if(!d)return'—';const[y,m,dd]=d.split('-');return dd+'/'+m};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)};
+
+/* ---------- armazenamento ---------- */
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem('radar2027')||'{}');COLS.forEach(c=>S[c]=d[c]||{})}catch(e){}}
+function saveLocal(){if(mode!=='local')return;try{localStorage.setItem('radar2027',JSON.stringify(S))}catch(e){}}
+let chain=Promise.resolve();
+function put(c,id,obj){S[c][id]=obj;render();if(mode==='db'){chain=chain.then(()=>db.collection(c).doc(id).set(obj)).catch(onErr)}else saveLocal()}
+function del(c,id){delete S[c][id];render();if(mode==='db'){chain=chain.then(()=>db.collection(c).doc(id).delete()).catch(onErr)}else saveLocal()}
+function onErr(e){if(e&&e.code==='invalid_argument'){canWrite=false;render();toast('Você tem acesso só de leitura.')}else if(e&&e.code==='quota_exceeded')toast('Limite do banco atingido: apague registros antigos.');else toast('Não foi possível salvar agora. Tente de novo.')}
+function setSync(t){$('#sync').textContent=t}
+
+/* ---------- XP ---------- */
+function xpMap(){const m={};const add=(a,v)=>{if(a)m[a]=(m[a]||0)+v};
+ arr('equipes').forEach(e=>{const et=ETAPAS.filter(([k])=>e.etapas&&e.etapas[k]).length;const col={1:150,2:100,3:70,mencao:40}[e.colocacao]||0;(e.membros||[]).forEach(a=>add(a,50+et*10+col))});
+ arr('inscricoes').forEach(i=>{add(i.alunoId,50+(i.modulos||[]).length*15+(i.certificado?30:0)+((+i.presenca||0)>=75?20:0))});return m}
+const nivel=x=>NIVEIS.filter(n=>x>=n[0]).pop()[1];
+function progEquipe(e){return Math.round(ETAPAS.filter(([k])=>e.etapas&&e.etapas[k]).length/ETAPAS.length*100)}
+function progEvento(ev){if(ev.tipo==='hackathon'){const eq=arr('equipes').filter(e=>e.eventoId===ev.id);return eq.length?Math.round(eq.reduce((s,e)=>s+progEquipe(e),0)/eq.length):0}
+ const ins=arr('inscricoes').filter(i=>i.eventoId===ev.id),n=(ev.modulos||[]).length||1;return ins.length?Math.round(ins.reduce((s,i)=>s+(i.modulos||[]).length/n,0)/ins.length*100):0}
+const mcls=p=>p<40?'low':p<70?'mid':'';
+const nomeAluno=id=>S.alunos[id]?S.alunos[id].nome:'(removido)';
+function participantes(ev){return ev.tipo==='hackathon'?arr('equipes').filter(e=>e.eventoId===ev.id).reduce((s,e)=>s+(e.membros||[]).length,0):arr('inscricoes').filter(i=>i.eventoId===ev.id).length}
+
+/* ---------- views ---------- */
+function vPainel(){const ev=arr('eventos').sort((a,b)=>(a.inicio||'').localeCompare(b.inicio||''));
+ const xp=xpMap(),eng=Object.keys(xp).filter(a=>S.alunos[a]).length,cert=arr('inscricoes').filter(i=>i.certificado).length;
+ if(!ev.length&&!arr('alunos').length)return`<div class="card empty"><h2>Comece o seu radar</h2><p>Cadastre os eventos do ano, os alunos e as equipes. Ou carregue um exemplo para ver o sistema funcionando.</p>${canWrite?`<div class="row" style="justify-content:center"><button class="pri" data-a="novoEvento">Novo evento</button><button data-a="exemplo">Carregar exemplo</button></div>`:''}</div>`;
+ const hoje=new Date().toISOString().slice(0,10);
+ const prox=ev.filter(e=>(e.fim||e.inicio||'')>=hoje&&e.status!=='concluido').slice(0,5);
+ const risco=[];arr('equipes').forEach(e=>{const E=S.eventos[e.eventoId];if(E&&E.status==='andamento'&&progEquipe(e)<40)risco.push(`<li><span class="tag t-hackathon">Equipe</span><div><b>${esc(e.nome)}</b><div class="sm mut">${esc(E.nome)} · ${progEquipe(e)}% das etapas</div></div></li>`)});
+ arr('inscricoes').forEach(i=>{const E=S.eventos[i.eventoId];if(E&&E.status==='andamento'&&i.presenca!==''&&i.presenca!=null&&+i.presenca<75)risco.push(`<li><span class="tag t-bootcamp">Presença</span><div><b>${esc(nomeAluno(i.alunoId))}</b><div class="sm mut">${esc(E.nome)} · ${esc(i.presenca)}% de frequência</div></div></li>`)});
+ return`<div class="kpis">
+ <div class="kpi"><b>${ev.length}</b><span>eventos cadastrados · ${ev.filter(e=>e.tipo==='hackathon').length} hackathons, ${ev.filter(e=>e.tipo==='bootcamp').length} bootcamps</span></div>
+ <div class="kpi"><b>${eng}</b><span>de ${arr('alunos').length} alunos já engajados</span></div>
+ <div class="kpi"><b>${arr('equipes').length}</b><span>equipes formadas</span></div>
+ <div class="kpi"><b>${cert}</b><span>certificados de bootcamp</span></div></div>
+ <div class="card"><div class="row sp"><h2>Próximos 12 meses</h2>${canWrite?'<button class="pri" data-a="novoEvento">Novo evento</button>':''}</div>${timeline(ev)}</div>
+ <div class="two"><div class="card"><h3>Próximos eventos</h3><ul class="list">${prox.map(liEvento).join('')||'<li class="mut">Nenhum evento futuro cadastrado.</li>'}</ul></div>
+ <div class="card"><h3>Precisa de atenção</h3><ul class="list">${risco.join('')||'<li class="mut">Tudo em dia: nenhuma equipe abaixo de 40% e nenhum aluno com frequência abaixo de 75% em eventos em andamento.</li>'}</ul></div></div>`}
+function liEvento(e){const[,m,d]=(e.inicio||'--').split('-');return`<li><span class="date"><b>${esc(d||'—')}</b>${esc(MESES[+m-1]||'')}</span><div style="flex:1"><button class="ghost" style="border:0;padding:0;min-height:0;text-align:left;font-weight:700" data-a="abrir" data-id="${esc(e.id)}">${esc(e.nome)}</button><div class="sm mut">${esc(fmt(e.inicio))} a ${esc(fmt(e.fim))} · ${esc(e.modalidade||'')} · ${participantes(e)} alunos</div></div><span class="tag t-${esc(e.tipo)}">${e.tipo==='hackathon'?'Hackathon':'Bootcamp'}</span></li>`}
+function timeline(ev){const nd=new Date(),Y0=Date.UTC(nd.getFullYear(),nd.getMonth(),1),Y1=Date.UTC(nd.getFullYear(),nd.getMonth()+12,1),span=Y1-Y0,MS=Array.from({length:12},(_,i)=>MESES[(nd.getMonth()+i)%12]);
+ const pos=d=>{if(!d)return 0;const[y,m,dd]=d.split('-').map(Number);return Math.min(1,Math.max(0,(Date.UTC(y,m-1,dd)-Y0)/span))};
+ const lanes=[];ev.filter(e=>e.inicio).forEach(e=>{const s=pos(e.inicio),f=Math.max(pos(e.fim||e.inicio)+1/365,s+0.012);let L=lanes.find(l=>l.end<s-0.004);if(!L){L={end:0,items:[]};lanes.push(L)}L.items.push({e,s,f});L.end=f});
+ const now=Date.now(),tp=(now-Y0)/span;
+ return`<div class="tl"><div class="months">${MS.map(m=>`<div>${m}</div>`).join('')}</div><div class="lanes">${lanes.map(l=>`<div class="lane">${l.items.map(({e,s,f})=>`<button class="bar ${esc(e.tipo)}" style="left:${(s*100).toFixed(2)}%;width:${((f-s)*100).toFixed(2)}%" title="${esc(e.nome)} (${esc(fmt(e.inicio))}–${esc(fmt(e.fim))})" data-a="abrir" data-id="${esc(e.id)}">${esc(e.nome)}</button>`).join('')}</div>`).join('')||'<div class="lane mut sm" style="padding:8px">Sem datas cadastradas.</div>'}
+ ${tp>0&&tp<1?`<div style="position:absolute;top:0;bottom:0;left:${tp*100}%;width:2px;background:var(--ink)" title="Hoje"></div>`:''}</div></div>
+ <div class="legend"><span><i class="dot" style="background:var(--hack)"></i>Hackathon</span><span><i class="dot" style="background:var(--boot)"></i>Bootcamp</span><span>Toque numa faixa para abrir o evento</span></div>`}
+
+function vEventos(){if(sel&&S.eventos[sel])return vDetalhe(S.eventos[sel]&&{...S.eventos[sel],id:sel});
+ const ev=arr('eventos').sort((a,b)=>(a.inicio||'').localeCompare(b.inicio||''));
+ return`<div class="row sp"><h2>Meus eventos</h2>${canWrite?'<button class="pri" data-a="novoEvento">Novo evento</button>':''}</div>
+ <div class="grid">${ev.map(e=>{const p=progEvento(e);return`<button class="card ev" data-a="abrir" data-id="${esc(e.id)}"><div class="row"><span class="tag t-${esc(e.tipo)}">${e.tipo==='hackathon'?'Hackathon':'Bootcamp'}</span><span class="tag t-st">${esc(STATUS[e.status]||e.status)}</span></div><h3>${esc(e.nome)}</h3><div class="sm mut">${esc(fmt(e.inicio))} a ${esc(fmt(e.fim))} · ${esc(e.local||e.modalidade||'')}</div><div class="sm">${participantes(e)} alunos · ${e.tipo==='hackathon'?arr('equipes').filter(x=>x.eventoId===e.id).length+' equipes':(e.modulos||[]).length+' módulos'}</div><div class="meter ${mcls(p)}"><i style="width:${p}%"></i></div><div class="sm mut">Progresso médio: ${p}%</div></button>`}).join('')}</div>
+ ${ev.length?'':'<div class="card empty">Nenhum evento ainda.</div>'}`}
+
+function vDetalhe(e){const p=progEvento(e);
+ const head=`<button class="ghost" data-a="voltar">← Todos os eventos</button>
+ <div class="card" style="margin-top:12px"><div class="row sp"><div><div class="row"><span class="tag t-${esc(e.tipo)}">${e.tipo==='hackathon'?'Hackathon':'Bootcamp'}</span><span class="tag t-st">${esc(STATUS[e.status]||e.status)}</span></div><h2 style="margin-top:8px">${esc(e.nome)}</h2></div>
+ ${canWrite?`<div class="row"><button data-a="editEvento" data-id="${esc(e.id)}">Editar</button><button class="danger" data-a="delEvento" data-id="${esc(e.id)}">Excluir</button></div>`:''}</div>
+ <p class="mut" style="margin:10px 0">${esc(fmt(e.inicio))} a ${esc(fmt(e.fim))} · ${esc(e.modalidade||'')} · ${esc(e.local||'')}${e.organizador?' · '+esc(e.organizador):''}${e.tema?'<br>Tema: '+esc(e.tema):''}</p>
+ ${e.descricao?`<p style="margin:0 0 10px">${esc(e.descricao)}</p>`:''}${/^https:\/\//.test(e.link||'')?`<p style="margin:0 0 10px"><a href="${esc(e.link)}" target="_blank" rel="noopener">Página do evento</a></p>`:''}
+ <div class="meter ${mcls(p)}"><i style="width:${p}%"></i></div><div class="sm mut" style="margin-top:4px">Progresso médio da turma: ${p}%</div></div>`;
+ return head+(e.tipo==='hackathon'?equipesHTML(e):bootcampHTML(e))}
+
+function equipesHTML(e){const eq=arr('equipes').filter(x=>x.eventoId===e.id).sort((a,b)=>progEquipe(b)-progEquipe(a));
+ return`<div class="row sp" style="margin-top:20px"><h2>Equipes</h2>${canWrite?`<button class="pri" data-a="novaEquipe" data-id="${esc(e.id)}">Nova equipe</button>`:''}</div>
+ <div class="grid">${eq.map(t=>{const p=progEquipe(t),ns=NOTAS.map(([k])=>+((t.notas||{})[k])||0),med=ns.some(Boolean)?(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1):'—';
+ return`<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="row sp"><h3>${esc(t.nome)}</h3>${t.colocacao?`<span class="tag t-hackathon">${t.colocacao==='mencao'?'Menção honrosa':esc(t.colocacao)+'º lugar'}</span>`:''}</div>
+ <div class="sm">${esc(t.projeto||'Projeto sem nome')}${t.mentor?` · mentor: ${esc(t.mentor)}`:''}</div>
+ <div>${(t.membros||[]).map(a=>`<span class="chip">${esc(nomeAluno(a))}</span>`).join('')||'<span class="sm mut">Sem membros</span>'}</div>
+ <div class="pills">${ETAPAS.map(([k,l])=>`<button class="pill ${t.etapas&&t.etapas[k]?'on':''}" ${canWrite?'':'disabled'} data-a="etapa" data-id="${esc(t.id)}" data-k="${k}" aria-pressed="${!!(t.etapas&&t.etapas[k])}">${l}</button>`).join('')}</div>
+ <div class="meter ${mcls(p)}"><i style="width:${p}%"></i></div>
+ <div class="notas">${NOTAS.map(([k,l])=>`<label>${l}<input type="number" min="0" max="10" step="0.5" value="${esc((t.notas||{})[k]??'')}" ${canWrite?'':'disabled'} data-c="nota" data-id="${esc(t.id)}" data-k="${k}"></label>`).join('')}</div>
+ <div class="row sp sm"><span>Média da banca: <b>${med}</b></span>
+ <select style="width:auto" ${canWrite?'':'disabled'} data-c="coloc" data-id="${esc(t.id)}" aria-label="Colocação"><option value="">Sem colocação</option>${[['1','1º lugar'],['2','2º lugar'],['3','3º lugar'],['mencao','Menção honrosa']].map(([v,l])=>`<option value="${v}" ${t.colocacao===v?'selected':''}>${l}</option>`).join('')}</select></div>
+ ${/^https:\/\//.test(t.repo||'')?`<a class="sm" href="${esc(t.repo)}" target="_blank" rel="noopener">Repositório</a>`:''}
+ ${canWrite?`<div class="row"><button data-a="editEquipe" data-id="${esc(t.id)}">Editar</button><button class="danger" data-a="delEquipe" data-id="${esc(t.id)}">Excluir</button></div>`:''}</div>`}).join('')}</div>
+ ${eq.length?'':'<div class="card empty" style="margin-top:12px">Nenhuma equipe neste hackathon ainda.</div>'}`}
+
+function bootcampHTML(e){const mods=e.modulos||[],ins=arr('inscricoes').filter(i=>i.eventoId===e.id).sort((a,b)=>nomeAluno(a.alunoId).localeCompare(nomeAluno(b.alunoId)));
+ const livres=arr('alunos').filter(a=>!ins.some(i=>i.alunoId===a.id)).sort((a,b)=>a.nome.localeCompare(b.nome));
+ return`<div class="row sp" style="margin-top:20px"><h2>Participantes</h2>${canWrite&&livres.length?`<div class="row"><select id="addIns" style="width:auto" aria-label="Aluno"><option value="">Escolha um aluno</option><option value="__todos">Todos os alunos (${livres.length})</option>${livres.map(a=>`<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('')}</select><button class="pri" data-a="inscrever" data-id="${esc(e.id)}">Inscrever</button></div>`:''}</div>
+ ${mods.length?`<p class="sm mut">${mods.map((m,i)=>`M${i+1}: ${esc(m)}`).join(' · ')}</p>`:'<p class="sm mut">Edite o evento para cadastrar os módulos do bootcamp.</p>'}
+ ${ins.length?`<div class="card scroll" style="padding:6px 12px"><table><thead><tr><th>Aluno</th>${mods.map((m,i)=>`<th title="${esc(m)}">M${i+1}</th>`).join('')}<th class="n">Presença %</th><th>Certificado</th>${canWrite?'<th></th>':''}</tr></thead><tbody>
+ ${ins.map(i=>`<tr><td><b>${esc(nomeAluno(i.alunoId))}</b><div class="sm mut">${Math.round((i.modulos||[]).length/(mods.length||1)*100)}% dos módulos</div></td>${mods.map((m,k)=>`<td><input type="checkbox" aria-label="${esc(m)}" ${(i.modulos||[]).includes(k)?'checked':''} ${canWrite?'':'disabled'} data-c="mod" data-id="${esc(i.id)}" data-k="${k}"></td>`).join('')}
+ <td class="n"><input type="number" min="0" max="100" value="${esc(i.presenca??'')}" ${canWrite?'':'disabled'} data-c="pres" data-id="${esc(i.id)}" aria-label="Presença" style="${i.presenca!==''&&i.presenca!=null&&+i.presenca<75?'border-color:var(--r)':''}"></td>
+ <td><input type="checkbox" ${i.certificado?'checked':''} ${canWrite?'':'disabled'} data-c="cert" data-id="${esc(i.id)}" aria-label="Certificado"></td>${canWrite?`<td><button class="ghost danger" style="min-height:36px" data-a="delIns" data-id="${esc(i.id)}" aria-label="Remover">Remover</button></td>`:''}</tr>`).join('')}</tbody></table></div>
+ <p class="note">Presença abaixo de 75% fica em vermelho e aparece no painel em "Precisa de atenção".</p>`:'<div class="card empty">Ninguém inscrito ainda.</div>'}`}
+
+function vAlunos(){const xp=xpMap();let al=arr('alunos').sort((a,b)=>a.nome.localeCompare(b.nome));const qq=q.toLowerCase();if(qq)al=al.filter(a=>(a.nome+' '+(a.turma||'')).toLowerCase().includes(qq));
+ const nEv=id=>new Set([...arr('equipes').filter(e=>(e.membros||[]).includes(id)).map(e=>e.eventoId),...arr('inscricoes').filter(i=>i.alunoId===id).map(i=>i.eventoId)]).size;
+ return`<div class="row sp"><h2>Alunos</h2>${canWrite?'<button class="pri" data-a="novoAluno">Novo aluno</button>':''}</div>
+ <div class="row" style="margin:14px 0"><input id="busca" type="search" placeholder="Buscar por nome ou turma" value="${esc(q)}" style="max-width:420px" aria-label="Buscar"></div>
+ ${al.length?`<div class="card" style="padding:6px 14px"><table class="stack"><thead><tr><th>Nome</th><th>Turma</th><th class="n">Eventos</th><th class="n">XP</th><th>Nível</th>${canWrite?'<th></th>':''}</tr></thead><tbody>
+ ${al.map(a=>`<tr><td><b>${esc(a.nome)}</b>${a.github?`<div class="sm mut">@${esc(a.github)}</div>`:''}</td><td>${esc(a.turma||'')}</td><td class="n">${nEv(a.id)}</td><td class="n">${xp[a.id]||0}</td><td>${nivel(xp[a.id]||0)}</td>${canWrite?`<td><button class="ghost" style="min-height:36px" data-a="editAluno" data-id="${esc(a.id)}">Editar</button></td>`:''}</tr>`).join('')}</tbody></table></div>`:'<div class="card empty">Nenhum aluno encontrado.</div>'}
+ <p class="note">LGPD: guarde só o necessário (nome, turma e usuário do GitHub). Não registre CPF, telefone ou dados de saúde aqui.</p>`}
+
+function vRanking(){const xp=xpMap(),turmas=[...new Set(arr('alunos').map(a=>a.turma).filter(Boolean))].sort();
+ const al=arr('alunos').filter(a=>!turmaF||a.turma===turmaF).map(a=>({...a,xp:xp[a.id]||0})).sort((a,b)=>b.xp-a.xp||a.nome.localeCompare(b.nome)),max=al[0]?al[0].xp||1:1,top=al.slice(0,3);
+ return`<div class="row sp"><h2>Ranking de XP</h2><select id="turmaF" style="width:auto" aria-label="Turma"><option value="">Todas as turmas</option>${turmas.map(t=>`<option ${t===turmaF?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+ ${top.length>=3?`<div class="podium"><div class="pod p2"><b>2º</b>${esc(top[1].nome)}<div class="sm">${top[1].xp} XP</div></div><div class="pod p1"><b>1º</b>${esc(top[0].nome)}<div class="sm">${top[0].xp} XP</div></div><div class="pod p3"><b>3º</b>${esc(top[2].nome)}<div class="sm">${top[2].xp} XP</div></div></div>`:''}
+ <div class="card" style="margin-top:0;border-radius:${top.length>=3?'0 0 16px 16px':'16px'}"><ul class="list" style="margin:0">${al.map((a,i)=>`<li><span class="date" style="width:44px"><b>${i+1}</b></span><div style="flex:1"><div class="row sp"><b>${esc(a.nome)}</b><span class="sm">${a.xp} XP · ${nivel(a.xp)}</span></div><div class="sm mut">${esc(a.turma||'')}</div><div class="xpbar"><i style="width:${Math.round(a.xp/max*100)}%"></i></div></div></li>`).join('')||'<li class="mut">Sem alunos.</li>'}</ul></div>
+ <div class="card" style="margin-top:16px"><h3>Como se ganha XP</h3><p class="sm" style="margin:8px 0 0">Participar de um evento: 50 · cada etapa do hackathon concluída: 10 · 1º, 2º e 3º lugar: 150, 100 e 70 · menção honrosa: 40 · cada módulo de bootcamp: 15 · frequência de 75% ou mais: 20 · certificado: 30.<br>Níveis: ${NIVEIS.map(n=>n[1]+' ('+n[0]+')').join(' → ')}.</p></div>`}
+
+function vDados(){const n=COLS.reduce((s,c)=>s+Object.keys(S[c]).length,0);
+ return`<h2>Dados e backup</h2><div class="two"><div class="card"><h3>Onde os dados ficam</h3><p class="sm">${mode==='db'?'Salvos na nuvem deste sistema: aparecem iguais em qualquer aparelho e para quem você compartilhar o link. Quem recebe como Leitor só visualiza; só você e Editores alteram.':'Modo local: os dados ficam só neste navegador. Faça backup com frequência.'}</p><p class="sm mut">${n} registros no total.</p>
+ <div class="row"><button data-a="exportar">Copiar backup (JSON)</button>${canWrite?'<button data-a="importar">Importar backup</button>':''}</div></div>
+ <div class="card"><h3>Exemplo e limpeza</h3><p class="sm">O exemplo traz 6 eventos internos de exemplo, 12 alunos fictícios e equipes para testar o fluxo. Apague antes de cadastrar a turma real.</p>${canWrite?'<div class="row"><button data-a="exemplo">Carregar exemplo</button><button class="danger" data-a="limpar">Apagar tudo</button></div>':'<p class="sm mut">Acesso somente leitura.</p>'}</div></div>`}
+
+function vRadar(){const all=Object.entries(OPS).map(([id,v])=>({...v,id}));
+ const hojeD=new Date(),hoje=hojeD.toISOString().slice(0,10),novoLim=new Date(hojeD-8*864e5).toISOString().slice(0,10);
+ const match=(o,k)=>k==='foco'?!!o.grupo:k==='outros'?!o.grupo:o.grupo===k;
+ const f=all.filter(o=>match(o,regF)&&(!tipoF||(o.niveis||[]).includes(tipoF))).sort((a,b)=>(a.ordem||'9').localeCompare(b.ordem||'9'));
+ const cnt=k=>all.filter(o=>match(o,k)).length;
+ const chip=(k,l)=>`<button class="pill ${regF===k?'on':''}" data-a="regF" data-k="${k}" aria-pressed="${regF===k}">${l} (${cnt(k)})</button>`;
+ const card=o=>{const[y,m,d]=(o.ordem||'--').split('-');const conf=o.situacao!=='previsto';
+  return`<li class="card op"><span class="date">${conf&&d?`<b>${esc(d)}</b>`:'<b style="font-size:15px">~</b>'}${esc(MESES[+m-1]||'?')}${y&&y!==String(new Date().getFullYear())?' '+esc(y):''}</span><div style="flex:1">
+  <div class="row"><span class="tag t-${esc(o.tipo)}">${esc(GRUPOS[o.grupo]||TIPOS[o.tipo]||o.tipo)}</span><span class="tag t-st">${esc(SIT[o.situacao]||'')}</span>${(o.visto||'')>=novoLim?'<span class="tag new">Novo</span>':''}</div>
+  <h3 style="margin:6px 0 2px">${esc(o.nome)}</h3><div class="sm mut">${esc(o.local||'')} · ${esc(o.quando||'')}</div>
+  ${o.inscricoes?`<div class="sm" style="margin-top:6px"><b>Inscrições:</b> ${esc(o.inscricoes)}</div>`:''}
+  <div class="row" style="margin-top:6px;gap:6px">${(o.niveis||[]).map(n=>`<span class="tag lv lv-${esc(n)}">${esc(NIV[n]||n)}</span>`).join('')||'<span class="tag t-st">Nível a confirmar</span>'}</div>
+  <div class="sm" style="margin-top:4px"><b>Idade:</b> ${esc(o.idade||'a confirmar no edital')}</div>
+  ${o.publico?`<div class="sm"><b>Quem pode:</b> ${esc(o.publico)}</div>`:''}
+  ${o.nota?`<div class="sm mut" style="margin-top:4px">${esc(o.nota)}</div>`:''}
+  <div class="row" style="margin-top:8px">${/^https:\/\//.test(o.fonte||'')?`<a class="sm" href="${esc(o.fonte)}" target="_blank" rel="noopener">Fonte: ${esc(o.fonteNome||'link')}</a>`:''}${canWrite?`<button class="ghost" style="min-height:36px" data-a="opParaEvento" data-id="${esc(o.id)}">Levar para meus eventos</button>`:''}</div></div></li>`};
+ const grp=(t,arr,sub)=>arr.length?`<h2 style="margin-top:26px">${t} <span class="mut sm" style="font-family:'Public Sans'">${arr.length}</span></h2>${sub?`<p class="sm mut" style="margin:4px 0 0">${sub}</p>`:''}<ul class="opl">${arr.map(card).join('')}</ul>`:'';
+ const ab=f.filter(o=>o.situacao==='inscricoes'),cf=f.filter(o=>o.situacao==='confirmado'),pv=f.filter(o=>o.situacao==='previsto');
+ const n0=new Date(),k0=n0.getFullYear()*12+n0.getMonth(),by=Array.from({length:12},()=>[]);f.forEach(o=>{const[y,m]=(o.ordem||'').split('-').map(Number);const k=y*12+m-1-k0;if(y&&m&&k>=0&&k<12)by[k].push(o)});
+ const lab=i=>{const k=k0+i;return MESES[k%12]+(k%12===0||i===0?' '+String(Math.floor(k/12)).slice(2):'')};
+ const st=MON?`Última varredura: ${esc(fmt(MON.ultima||''))}${MON.ultima?'/'+esc((MON.ultima||'').slice(0,4)):''}${MON.resumo?' · '+esc(MON.resumo):''}`:(mode==='db'?'Aguardando a primeira varredura.':'Nenhuma oportunidade carregada ainda.');
+ if(!all.length)return`<div class="card empty"><h2>Radar de oportunidades</h2><p>${opsLoaded||mode!=='db'?st:'Carregando oportunidades…'}</p></div>`;
+ return`<div class="row sp"><div><h2>OBI, Space Apps e bootcamps on-line</h2><p class="sm mut" style="margin:6px 0 0">${st}</p></div>
+ <select style="width:auto" id="tipoF" aria-label="Nível"><option value="">Todos os níveis</option>${Object.entries(NIV).map(([k,l])=>`<option value="${k}" ${tipoF===k?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="chips">${chip('foco','Meu foco')}${chip('obi','OBI')}${chip('spaceapps','NASA Space Apps')}${chip('bootcamp','Bootcamps on-line')}${cnt('outros')?chip('outros','Outros eventos'):''}</div>
+ <div class="card" style="margin-top:12px"><h3>Próximos 12 meses</h3><div class="mon">${by.map((l,i)=>`<div class="mo"><b>${lab(i)}${l.length?' · '+l.length:''}</b>${l.map(o=>`<span class="${esc(o.tipo)} ${o.situacao==='previsto'?'prev':''}" title="${esc(o.nome)}">${esc(o.nome)}</span>`).join('')}</div>`).join('')}</div>
+ <div class="legend"><span><i class="dot" style="background:var(--hack)"></i>Hackathon</span><span><i class="dot" style="background:var(--g)"></i>Bootcamp e outros</span><span>Tracejado: mês estimado pela edição anterior</span></div></div>
+ ${grp('Inscrições abertas agora',ab)}${grp('Com data confirmada',cf)}${grp('Previstos',pv,'Ainda sem data oficial: a data vem da última edição. A varredura semanal avisa quando sair o calendário de 2027.')}
+ ${f.length?'':'<div class="card empty" style="margin-top:14px">Nada neste filtro ainda.</div>'}
+ <p class="note">O radar é atualizado toda segunda-feira por uma busca automática na web. Sempre confira datas e regras na fonte antes de inscrever a turma.</p>`}
+
+function render(){const r=(location.hash||'#radar').slice(1),views={radar:vRadar,painel:vPainel,eventos:vEventos,alunos:vAlunos,ranking:vRanking,dados:vDados};const v=views[r]||vRadar;
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(views[r]?r:'radar')));
+ const f=document.activeElement&&document.activeElement.id;$('#view').innerHTML=v();if(f==='busca'){const b=$('#busca');b.focus();b.setSelectionRange(b.value.length,b.value.length)}}
+
+/* ---------- formulários ---------- */
+function modal(html){$('#modal').innerHTML=html;$('#ov').classList.add('open');const i=$('#modal input,#modal select,#modal textarea');if(i)i.focus()}
+function fechar(){$('#ov').classList.remove('open')}
+const opt=(o,v)=>o.map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l}</option>`).join('');
+function formEvento(id){const e=id?S.eventos[id]:{tipo:'hackathon',status:'planejado',modalidade:'Presencial',local:'IFS Campus Tobias Barreto',inicio:'',fim:''};
+ modal(`<form id="fEv"><h2>${id?'Editar':'Novo'} evento</h2><p></p>
+ <label>Nome<input name="nome" required value="${esc(e.nome)}"></label>
+ <div class="f2"><label>Tipo<select name="tipo">${opt([['hackathon','Hackathon'],['bootcamp','Bootcamp']],e.tipo)}</select></label>
+ <label>Situação<select name="status">${opt(Object.entries(STATUS),e.status)}</select></label>
+ <label>Início<input type="date" name="inicio" required value="${esc(/^\d{4}-\d\d-\d\d$/.test(e.inicio||'')?e.inicio:'')}"></label>
+ <label>Fim<input type="date" name="fim" value="${esc(e.fim)}"></label>
+ <label>Modalidade<select name="modalidade">${opt([['Presencial','Presencial'],['On-line','On-line'],['Híbrido','Híbrido']],e.modalidade)}</select></label>
+ <label>Local<input name="local" value="${esc(e.local)}"></label></div>
+ <label>Organizador / parceiro<input name="organizador" value="${esc(e.organizador)}"></label>
+ <label>Tema ou desafio<input name="tema" value="${esc(e.tema)}"></label>
+ <label>Link (https://)<input type="url" name="link" value="${esc(e.link)}"></label>
+ <label>Módulos do bootcamp, um por linha<textarea name="modulos">${esc((e.modulos||[]).join('\n'))}</textarea></label>
+ <label>Descrição<textarea name="descricao">${esc(e.descricao)}</textarea></label>
+ <div class="row" style="justify-content:flex-end"><button type="button" data-a="fechar">Cancelar</button><button class="pri">Salvar</button></div></form>`);
+ $('#fEv').onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.modulos=d.modulos.split('\n').map(s=>s.trim()).filter(Boolean);if(d.fim&&d.fim<d.inicio)d.fim=d.inicio;put('eventos',id||uid(),{...(id?S.eventos[id]:{}),...d});fechar();toast('Evento salvo')}}
+function formAluno(id){const a=id?S.alunos[id]:{};const turmas=[...new Set(['1º ano Integrado DS','2º ano Integrado DS','3º ano Integrado DS','Subsequente Informática',...arr('alunos').map(x=>x.turma).filter(Boolean)])];
+ modal(`<form id="fAl"><h2>${id?'Editar':'Novo'} aluno</h2><p></p><label>Nome<input name="nome" required value="${esc(a.nome)}"></label>
+ <div class="f2"><label>Turma<input name="turma" list="dlT" value="${esc(a.turma)}"></label><label>GitHub (usuário)<input name="github" value="${esc(a.github)}"></label></div><datalist id="dlT">${turmas.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+ <div class="row sp"><span>${id?`<button type="button" class="danger" data-a="delAluno" data-id="${esc(id)}">Excluir aluno</button>`:''}</span><div class="row"><button type="button" data-a="fechar">Cancelar</button><button class="pri">Salvar</button></div></div></form>`);
+ $('#fAl').onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.github=(d.github||'').replace(/^@/,'');put('alunos',id||uid(),{...(id?S.alunos[id]:{}),...d});fechar();toast('Aluno salvo')}}
+function formEquipe(id,eventoId){const t=id?S.equipes[id]:{eventoId,membros:[],etapas:{},notas:{}};const outras=new Set(arr('equipes').filter(x=>x.eventoId===t.eventoId&&x.id!==id).flatMap(x=>x.membros||[]));
+ const al=arr('alunos').sort((a,b)=>a.nome.localeCompare(b.nome));
+ modal(`<form id="fEq"><h2>${id?'Editar':'Nova'} equipe</h2><p></p><label>Nome da equipe<input name="nome" required value="${esc(t.nome)}"></label>
+ <label>Projeto<input name="projeto" value="${esc(t.projeto)}"></label><div class="f2"><label>Mentor<input name="mentor" value="${esc(t.mentor)}"></label><label>Repositório (https://)<input type="url" name="repo" value="${esc(t.repo)}"></label></div>
+ <label>Membros</label><div class="mem">${al.map(a=>`<label><input type="checkbox" name="m" value="${esc(a.id)}" ${(t.membros||[]).includes(a.id)?'checked':''}> ${esc(a.nome)} <span class="sm mut">${esc(a.turma||'')}${outras.has(a.id)?' · já em outra equipe':''}</span></label>`).join('')||'<p class="sm mut">Cadastre alunos primeiro.</p>'}</div>
+ <div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" data-a="fechar">Cancelar</button><button class="pri">Salvar</button></div></form>`);
+ $('#fEq').onsubmit=ev=>{ev.preventDefault();const fd=new FormData(ev.target);put('equipes',id||uid(),{...t,nome:fd.get('nome'),projeto:fd.get('projeto'),mentor:fd.get('mentor'),repo:fd.get('repo'),membros:fd.getAll('m')});fechar();toast('Equipe salva')}}
+function confirmar(msg,fn){modal(`<h2>Confirmar</h2><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button data-a="fechar">Cancelar</button><button class="pri" id="okC" style="background:var(--r);border-color:var(--r)">Confirmar</button></div>`);$('#okC').onclick=()=>{fechar();fn()}}
+
+/* ---------- exemplo ---------- */
+function exemplo(){const A=['Ana Beatriz Souza','Carlos Eduardo Lima','Daniela Santos','Emerson Alves','Fernanda Rocha','Gabriel Menezes','Helena Costa','Igor Nascimento','Júlia Oliveira','Kauã Ferreira','Larissa Dantas','Mateus Andrade'];
+ const T=['1º ano Integrado DS','2º ano Integrado DS','3º ano Integrado DS','Subsequente Informática'];const ids=A.map((n,i)=>{const id='ex-a'+i;put('alunos',id,{nome:n,turma:T[i%4],github:''});return id});
+ const E=[['ex-e1','Bootcamp Python & Dados','bootcamp','andamento','2027-02-22','2027-04-09','Híbrido','Lógica com Python\nEstruturas de dados\nPandas\nVisualização\nProjeto final'],
+ ['ex-e2','Hack Tobias 2027: Cidade Inteligente','hackathon','andamento','2027-05-14','2027-05-16','Presencial',''],
+ ['ex-e3','Bootcamp Web Front-end','bootcamp','planejado','2027-07-26','2027-09-03','Presencial','HTML semântico\nCSS e layout\nJavaScript\nAcessibilidade\nPortfólio no GitHub Pages'],
+ ['ex-e4','Maratona Rali SQL','hackathon','planejado','2027-09-22','2027-09-23','Presencial',''],
+ ['ex-e5','Bootcamp Cloud (AWS Academy)','bootcamp','planejado','2027-10-04','2027-11-26','On-line','Cloud Foundations\nEC2\nS3\nIAM e segurança\nProjeto em nuvem'],
+ ['ex-e6','CTF Segurança da Informação','hackathon','planejado','2027-11-10','2027-11-12','Híbrido','']];
+ E.forEach(([id,nome,tipo,status,inicio,fim,modalidade,m])=>put('eventos',id,{nome,tipo,status,inicio,fim,modalidade,local:'IFS Campus Tobias Barreto',organizador:'Curso de Informática',tema:'',link:'',descricao:'Evento de exemplo: edite ou apague.',modulos:m?m.split('\n'):[]}));
+ [['ByteSertão','App de coleta seletiva',[0,1,2],{ideia:1,prototipo:1,mvp:1}],['Codando no Agreste','Mapa da iluminação pública',[3,4,5],{ideia:1,prototipo:1}],['Tobias Dev','Agenda do posto de saúde',[6,7],{ideia:1}]].forEach(([nome,projeto,m,et],i)=>put('equipes','ex-t'+i,{eventoId:'ex-e2',nome,projeto,mentor:'',repo:'',membros:m.map(k=>ids[k]),etapas:et,notas:{}}));
+ [[0,[0,1,2],92,0],[1,[0,1],80,0],[2,[0,1,2,3],100,0],[3,[0],60,0],[4,[0,1,2],88,0],[5,[0,1],70,0],[8,[0,1,2,3,4],96,1],[9,[0,1,2],84,0]].forEach(([a,m,p,c],i)=>put('inscricoes','ex-i'+i,{eventoId:'ex-e1',alunoId:ids[a],modulos:m,presenca:p,certificado:!!c}));
+ toast('Exemplo carregado')}
+
+/* ---------- eventos de interface ---------- */
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(ev.target.id==='ov'){fechar();return}if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==='abrir'){sel=id;if(location.hash!=='#eventos')location.hash='eventos';else render();scrollTo(0,0)}
+ else if(a==='voltar'){sel=null;render()}
+ else if(a==='fechar')fechar();
+ else if(a==='regF'){regF=b.dataset.k;render()}
+ else if(a==='opParaEvento'&&canWrite){const o=OPS[id];if(!o)return;const t=['hackathon','maratona','olimpiada'].includes(o.tipo)?'hackathon':'bootcamp';const d=/^\d{4}-\d\d-\d\d$/.test(o.ordem||'')?o.ordem:'';
+  if(arr('eventos').some(e=>e.opId===id))return toast('Já está nos seus eventos');
+  put('eventos','op-'+id,{nome:o.nome,tipo:t,status:o.situacao==='inscricoes'?'inscricoes':'planejado',inicio:d,fim:d,modalidade:o.regiao==='online'?'On-line':'Presencial',local:o.local||'',organizador:o.fonteNome||'',tema:'',link:o.fonte||'',modulos:[],descricao:(o.situacao==='previsto'?'Data estimada pela edição anterior. ':'')+(o.inscricoes?'Inscrições: '+o.inscricoes+'. ':'')+(o.nota||''),opId:id});toast('Adicionado aos seus eventos')}
+ else if(!canWrite&&!['exportar'].includes(a))toast('Acesso somente leitura');
+ else if(a==='novoEvento')formEvento();else if(a==='editEvento')formEvento(id);
+ else if(a==='delEvento')confirmar('Excluir este evento e suas equipes e inscrições?',()=>{arr('equipes').filter(t=>t.eventoId===id).forEach(t=>del('equipes',t.id));arr('inscricoes').filter(i=>i.eventoId===id).forEach(i=>del('inscricoes',i.id));sel=null;del('eventos',id)});
+ else if(a==='novoAluno')formAluno();else if(a==='editAluno')formAluno(id);
+ else if(a==='delAluno')confirmar('Excluir este aluno? Ele sai das equipes e inscrições.',()=>{arr('equipes').filter(t=>(t.membros||[]).includes(id)).forEach(t=>put('equipes',t.id,{...S.equipes[t.id],membros:t.membros.filter(m=>m!==id)}));arr('inscricoes').filter(i=>i.alunoId===id).forEach(i=>del('inscricoes',i.id));del('alunos',id)});
+ else if(a==='novaEquipe')formEquipe(null,id);else if(a==='editEquipe')formEquipe(id);
+ else if(a==='delEquipe')confirmar('Excluir esta equipe?',()=>del('equipes',id));
+ else if(a==='etapa'){const t=S.equipes[id];put('equipes',id,{...t,etapas:{...(t.etapas||{}),[b.dataset.k]:!(t.etapas||{})[b.dataset.k]}})}
+ else if(a==='inscrever'){const v=$('#addIns').value;if(!v)return toast('Escolha um aluno');const ins=arr('inscricoes').filter(i=>i.eventoId===id).map(i=>i.alunoId);(v==='__todos'?arr('alunos').map(x=>x.id).filter(x=>!ins.includes(x)):[v]).forEach(al=>put('inscricoes',uid(),{eventoId:id,alunoId:al,modulos:[],presenca:'',certificado:false}));toast('Inscrição feita')}
+ else if(a==='delIns')del('inscricoes',id);
+ else if(a==='exemplo')exemplo();
+ else if(a==='limpar')confirmar('Apagar TODOS os eventos, alunos, equipes e inscrições? Faça um backup antes.',()=>{COLS.forEach(c=>Object.keys(S[c]).forEach(k=>del(c,k)));toast('Tudo apagado')});
+ else if(a==='exportar'){const j=JSON.stringify(S,null,1);modal(`<h2>Backup</h2><p class="sm">Copie e guarde este texto num arquivo .json.</p><textarea id="bk" readonly style="min-height:240px;font:13px monospace">${esc(j)}</textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button data-a="fechar">Fechar</button><button class="pri" id="cp">Copiar</button></div>`);$('#cp').onclick=()=>navigator.clipboard.writeText(j).then(()=>toast('Copiado')).catch(()=>{$('#bk').select();toast('Selecionado: use Ctrl+C')})}
+ else if(a==='importar'){modal(`<h2>Importar backup</h2><p class="sm">Cole o JSON exportado. Registros com o mesmo código serão substituídos.</p><textarea id="im" style="min-height:220px;font:13px monospace"></textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button data-a="fechar">Cancelar</button><button class="pri" id="doIm">Importar</button></div>`);
+  $('#doIm').onclick=()=>{try{const d=JSON.parse($('#im').value);let n=0;COLS.forEach(c=>{const o=d[c];if(o&&typeof o==='object')Object.entries(o).forEach(([k,v])=>{if(v&&typeof v==='object'&&/^[\w\-.~:@+]{1,80}$/.test(k)){put(c,k,v);n++}})});fechar();toast(n+' registros importados')}catch(e){toast('JSON inválido')}}}
+});
+document.addEventListener('change',ev=>{const t=ev.target,c=t.dataset.c,id=t.dataset.id;if(t.id==='turmaF'){turmaF=t.value;render();return}if(t.id==='tipoF'){tipoF=t.value;render();return}if(!c||!canWrite)return;
+ if(c==='nota'){const e=S.equipes[id];let v=t.value===''?'':Math.min(10,Math.max(0,+t.value));put('equipes',id,{...e,notas:{...(e.notas||{}),[t.dataset.k]:v}})}
+ else if(c==='coloc')put('equipes',id,{...S.equipes[id],colocacao:t.value});
+ else if(c==='mod'){const i=S.inscricoes[id],k=+t.dataset.k,m=new Set(i.modulos||[]);t.checked?m.add(k):m.delete(k);put('inscricoes',id,{...i,modulos:[...m].sort((a,b)=>a-b)})}
+ else if(c==='pres'){const i=S.inscricoes[id];put('inscricoes',id,{...i,presenca:t.value===''?'':Math.min(100,Math.max(0,Math.round(+t.value)))})}
+ else if(c==='cert')put('inscricoes',id,{...S.inscricoes[id],certificado:t.checked})});
+document.addEventListener('input',ev=>{if(ev.target.id==='busca'){q=ev.target.value;render()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')fechar()});
+addEventListener('hashchange',()=>{if(location.hash!=='#eventos')sel=null;render()});
+
+/* ---------- início ---------- */
+loadLocal();setSync('Modo local (este navegador)');render();
+fetch('oportunidades.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&mode!=='db'){OPS=j.oportunidades||{};MON=j.monitor||null;opsLoaded=true;render()}}).catch(()=>{if(mode!=='db'){opsLoaded=true;render()}});
+(async()=>{if(!window.claude||!window.claude.use)return;
+ const d=await window.claude.use('db');if(!d)return;db=d;mode='db';setSync('Sincronizando…');
+ try{const u=await window.claude.use('user');if(u&&u.canEdit){const ce=await u.canEdit();if(ce===false)canWrite=false}}catch(e){}
+ COLS.forEach(c=>S[c]={});render();
+ const got=new Set();const timer=setTimeout(()=>{if(got.size<COLS.length)setSync('Sem conexão com a nuvem: dados podem estar desatualizados')},10000);
+ COLS.forEach(c=>db.collection(c).onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{if(x.exists)o[x.id]=x.data()});S[c]=o;if(!snap.metadata.fromCache)got.add(c);if(got.size===COLS.length){clearTimeout(timer);setSync(canWrite?'Salvo na nuvem':'Somente leitura')}render()},e=>{clearTimeout(timer);setSync('Erro ao sincronizar');}));
+ db.collection('oportunidades').onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{if(x.exists)o[x.id]=x.data()});OPS=o;if(!snap.metadata.fromCache)opsLoaded=true;render()},()=>{opsLoaded=true;render()});
+ db.doc('monitor/estado').onSnapshot(s=>{MON=s.exists?s.data():null;render()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

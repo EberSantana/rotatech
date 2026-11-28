@@ -1,2 +1,23 @@
-# rotatech
-rotatech
+# Radar Hackathon & Bootcamp
+
+Radar de oportunidades para os alunos do Curso de Informática do **IFS Campus Tobias Barreto**: OBI, NASA Space Apps Challenge e bootcamps on-line gratuitos, com nível de ensino e regra de idade em cada evento.
+
+Site: https://ebersantana.github.io/rotatech/
+
+## Arquivos
+
+- `index.html`: o sistema (radar, painel, meus eventos, alunos, ranking).
+- `oportunidades.json`: a lista de oportunidades mostrada no radar. Para atualizar o radar, basta editar este arquivo.
+
+## Como os dados funcionam
+
+- **Radar:** vem do `oportunidades.json` deste repositório e é igual para todo mundo.
+- **Meus eventos, alunos e ranking:** ficam salvos só no navegador de quem usa. Use a aba **Dados** para copiar e importar o backup.
+
+## Campos de cada oportunidade
+
+`nome`, `grupo` (`obi`, `spaceapps` ou `bootcamp`), `tipo`, `situacao` (`inscricoes`, `confirmado` ou `previsto`), `quando`, `ordem` (AAAA-MM-DD), `local`, `uf`, `regiao`, `niveis` (`medio`, `subsequente`, `superior`), `idade`, `inscricoes`, `publico`, `nota`, `fonte`, `fonteNome` e `visto`.
+
+---
+
+Prof. Eber Santana · [@prof.ebersantana](https://www.instagram.com/prof.ebersantana/)
