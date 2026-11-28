@@ -60,7 +60,8 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "BA",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "grupo": "hackathon"
   },
   "campus-party-weekend-aracaju": {
    "fonte": "https://movimentoeconomico.com.br/?p=100715",
@@ -148,7 +149,8 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "CE",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "grupo": "hackathon"
   },
   "hackademy-girls-2027": {
    "fonte": "https://www.tnh1.com.br/noticia/nid/hackathon-exclusivo-para-mulheres-abre-inscricoes-para-desenvolver-solucoes-de-impacto-em-alagoas/",
@@ -166,7 +168,8 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "AL",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "grupo": "hackathon"
   },
   "hackathon-suape-2027": {
    "fonte": "https://www.folhape.com.br/economia/terceira-edicao-do-hackathon-porto-de-suape-comeca-nesta-quinta-17-e/494624/",
@@ -184,7 +187,8 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "PE",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "grupo": "hackathon"
   },
   "hackbahia-2027": {
    "fonte": "https://doity.com.br/hackbahia-2026",
@@ -202,7 +206,8 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "BA",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "grupo": "hackathon"
   },
   "hacktech-agreste-2027": {
    "fonte": "https://www.sympla.com.br/evento/hackatech-agreste-2026/3309394",
@@ -220,7 +225,8 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "PE",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "grupo": "hackathon"
   },
   "maratona-sbc-2027": {
    "fonte": "https://www.sbc.org.br/5485-2",
@@ -391,7 +397,8 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "BA",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "grupo": "hackathon"
   },
   "ohackataon-2027": {
    "fonte": "https://unifor.br/-/unifor-hub-abre-inscricoes-para-o-hackathon-da-m-dias-branco-2026",
@@ -412,7 +419,8 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "CE",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "grupo": "hackathon"
   },
   "one-ai-for-business-2027": {
    "fonte": "https://oracle.com/br/education/oracle-next-education",
@@ -515,7 +523,8 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "SE",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "grupo": "hackathon"
   },
   "spaceapps-2027-registro": {
    "fonte": "https://internshala.com/competitions/nasa-international-space-apps-challenge-2026-registration/",
