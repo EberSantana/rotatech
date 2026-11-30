@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar Hackathon e Bootcamp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quadro de operações de uma maratona — direto, enérgico, institucional
    IDEA: o painel de largada/chegada de uma competição: raias, etapas, placar
    PICTURE: a linha do tempo dos próximos 12 meses em raias, com cada evento como uma faixa
-   COLOUR and TYPE: verde IF dominante, tinta escura, vermelho IF como acento; Archivo + Public Sans
+   COLOUR and TYPE: verde IF dominante, tinta escura, vermelho IF como acento; Bricolage Grotesque + Instrument Sans
    LAYOUT: faixa verde no topo, abas, painel com linha do tempo larga e listas em duas colunas */
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f5f1,#0e1310);--panel:light-dark(#ffffff,#161e19);--ink:light-dark(#121814,#e8eee9);
@@ -19,8 +19,8 @@
 --boot:light-dark(#1d6f2b,#4cc35f);--hack:light-dark(#c8191e,#ff6b6f);--amb:light-dark(#a86400,#f2b44b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bricolage Grotesque,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(30px,5vw,48px);font-weight:800}h2{font-size:clamp(22px,3vw,30px);font-weight:800}h3{font-size:18px;font-weight:700}
 .band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -34,7 +34,7 @@ nav a{flex:none;padding:14px 14px;color:var(--mut);text-decoration:none;font-wei
 nav a.on{color:var(--ink);border-color:var(--g)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 22px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.kpi b{display:block;font:800 clamp(28px,4vw,40px)/1 Archivo,sans-serif}
+.kpi b{display:block;font:800 clamp(28px,4vw,40px)/1 Bricolage Grotesque,sans-serif}
 .kpi span{color:var(--mut);font-size:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -55,7 +55,7 @@ nav a.on{color:var(--ink);border-color:var(--g)}
 /* lists */
 .list{list-style:none;margin:10px 0 0;padding:0}
 .list li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
-.date{flex:none;width:58px;text-align:center;border-radius:10px;background:var(--soft);padding:6px 0;font:700 13px/1.1 Archivo,sans-serif}
+.date{flex:none;width:58px;text-align:center;border-radius:10px;background:var(--soft);padding:6px 0;font:700 13px/1.1 Bricolage Grotesque,sans-serif}
 .date b{display:block;font-size:22px}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .t-hackathon{background:var(--rs);color:var(--hack)}.t-bootcamp{background:var(--soft);color:var(--boot)}
@@ -67,12 +67,12 @@ nav a.on{color:var(--ink);border-color:var(--g)}
 .meter i{display:block;height:100%;background:var(--g);border-radius:99px}
 .meter.low i{background:var(--r)}.meter.mid i{background:var(--amb)}
 /* controls */
-button,.btn{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button,.btn{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .pri{background:var(--g);border-color:var(--g);color:#fff}
 .ghost{background:transparent}
 .danger{color:var(--r)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
-input,select,textarea{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:100%}
+input,select,textarea{font:16px "Instrument Sans",sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:100%}
 textarea{min-height:90px;resize:vertical}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
 label input,label select,label textarea{margin-top:4px;font-weight:400}
@@ -91,7 +91,7 @@ td input[type=number]{width:76px;min-height:36px;text-align:right}
 .scroll{overflow-x:auto}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-top:16px}
 .pod{text-align:center;border-radius:14px 14px 0 0;color:#fff;padding:14px 8px}
-.pod b{display:block;font:800 30px Archivo,sans-serif}
+.pod b{display:block;font:800 30px Bricolage Grotesque,sans-serif}
 .p1{background:var(--g);min-height:190px}.p2{background:light-dark(#4f5b53,#3a463e);min-height:150px}.p3{background:var(--r);min-height:120px}
 .xpbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.xpbar i{display:block;height:100%;background:var(--g)}
 .empty{text-align:center;padding:36px 16px;color:var(--mut)}
@@ -107,7 +107,7 @@ td input[type=number]{width:76px;min-height:36px;text-align:right}
 .hide{display:none!important}
 .mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:14px}
 .mo{background:var(--soft);border-radius:10px;padding:8px 6px;min-height:96px;font-size:12px;line-height:1.25}
-.mo b{display:block;font:800 13px Archivo,sans-serif;margin-bottom:4px}
+.mo b{display:block;font:800 13px Bricolage Grotesque,sans-serif;margin-bottom:4px}
 .mo span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;padding-left:6px;border-left:3px solid var(--g)}
 .mo span.hackathon{border-color:var(--hack)}.mo span.prev{opacity:.7;border-left-style:dashed}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
@@ -122,6 +122,64 @@ td input[type=number]{width:76px;min-height:36px;text-align:right}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.f2,.notas{grid-template-columns:repeat(2,minmax(0,1fr))}.months div{font-size:11px;padding:4px 2px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.meter i,.xpbar i{transition:width .5s ease}}
+/* ===== Radar v2 ===== */
+:root{--ink:light-dark(#12201a,#e9f0ea);--bg:light-dark(#f4f5ef,#0d130f);--panel:light-dark(#fffffd,#151d17);--line:light-dark(#d9ddd0,#26322a);--mut:light-dark(#5b665e,#98a69d);--soft:light-dark(#e9efe4,#1b271e);
+--g:#1f7a33;--gd:light-dark(#176428,#6fd883);--hack:light-dark(#d11f2a,#ff7a82);--boot:light-dark(#1f7a33,#6fd883)}
+body{font-family:"Instrument Sans",system-ui,sans-serif}
+header{background:light-dark(#0f2d19,#0a1a10)}header.band{padding-block:20px}header h1{font-size:clamp(24px,3.2vw,34px)}header p{font-size:15px;opacity:.8}
+nav a.on{border-color:var(--hack)}
+.rd-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;padding:clamp(8px,2vw,24px) 0 clamp(22px,3vw,34px);border-bottom:2px solid var(--ink)}
+.rd-k{margin:0 0 10px;font-weight:600;color:var(--hack);font-size:15px}
+.rd-next h2{font-size:clamp(30px,5.2vw,56px);line-height:1;letter-spacing:-.02em;font-weight:800;max-width:16ch}
+.rd-sub{margin:12px 0 18px;color:var(--mut);font-size:17px}
+.rd-go{background:var(--ink);color:var(--bg);border-color:var(--ink);min-height:46px;padding:0 22px;font-weight:600}
+.rd-go:hover{background:var(--g);border-color:var(--g);color:#fff}
+.rd-sum{margin:0;display:grid;gap:0}
+.rd-sum div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.rd-sum div:first-child{border-top:0}
+.rd-sum dt{color:var(--mut);font-size:15px}.rd-sum dd{margin:0;font:800 30px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.rd-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rd-seg{display:flex;gap:2px;padding:3px;background:var(--soft);border-radius:12px;max-width:100%;overflow-x:auto}
+.rd-s{flex:none;min-height:38px;padding:0 13px;border:0;background:transparent;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;display:flex;gap:7px;align-items:center}
+.rd-s i{font-style:normal;font-size:12px;font-weight:700;opacity:.65;font-variant-numeric:tabular-nums}
+.rd-s.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.rd-sel{display:flex;gap:8px;align-items:center;margin:0 0 0 auto;font-weight:500;color:var(--mut)}.rd-sel select{width:auto;min-height:40px;padding:4px 10px}
+.rd-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:20px}
+.rd-m{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 2px 6px;min-height:84px;border:1px solid var(--line);background:var(--panel);border-radius:12px;color:var(--ink);font-weight:500}
+.rd-m b{font-size:13px;font-weight:700}.rd-m small{font-size:11px;color:var(--mut);min-height:12px}
+.rd-m:disabled{background:transparent;border-style:dashed;color:var(--mut);opacity:.55;cursor:default}
+.rd-m.has:hover{border-color:var(--ink)}
+.rd-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:22px;align-content:flex-start}.rd-dots em{font-size:11px;font-style:normal;color:var(--mut)}
+.rd-dots i,.rd-legend i{width:10px;height:10px;border-radius:50%;background:var(--boot);display:inline-block}
+.rd-dots i.h,.rd-legend i.h{background:var(--hack)}.rd-dots i.p,.rd-legend i.p{background:transparent!important;border:2px dashed var(--mut)}
+.rd-legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;font-size:13px;color:var(--mut)}.rd-legend span{display:flex;gap:7px;align-items:center}.rd-legend i.b{background:var(--boot)}
+.rd-agenda{margin-top:12px}
+.rd-month{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 24px;padding:30px 0 8px;border-top:2px solid var(--ink);margin-top:30px;scroll-margin-top:70px}
+.rd-month>header{background:none;color:var(--ink);padding:0;position:sticky;top:64px;align-self:start}
+.rd-month h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.01em}.rd-month header span{display:block;font:600 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}.rd-month header em{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--mut)}
+.rd-month ul{list-style:none;margin:0;padding:0}
+.rd-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:70px}.rd-row:first-child{border-top:0;padding-top:0}
+.rd-day{text-align:center;padding-top:2px}.rd-day b{display:block;font:800 38px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}.rd-day span{font-size:12px;color:var(--mut)}
+.rd-row.est .rd-day b{color:var(--mut);font-weight:500}
+.rd-row.past{opacity:.55}
+.rd-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.rd-ty{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}.rd-ty::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--boot)}.rd-ty.h{color:var(--hack)}.rd-ty.h::before{background:var(--hack)}.rd-ty.b{color:var(--gd)}
+.rd-st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.rd-st.s-inscricoes{background:var(--g);border-color:var(--g);color:#fff}.rd-st.s-confirmado{border-color:var(--ink);color:var(--ink)}
+.rd-new{font-size:12px;font-weight:700;color:var(--hack)}
+.rd-row h3{font-size:clamp(19px,2.4vw,24px);letter-spacing:-.01em;font-weight:700;line-height:1.15}
+.rd-meta{margin:6px 0 0;color:var(--mut);font-size:15px}
+.rd-who{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px}
+.rd-lv{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}.rd-lv i{width:9px;height:9px;border-radius:2px;background:#d9a21b}.rd-lv.lv-subsequente i{background:#16a39a}.rd-lv.lv-superior i{background:#7b61d1}.rd-lv.none{color:var(--mut);font-weight:500}
+.rd-age{font-size:13px;color:var(--mut)}
+.rd-row details{margin-top:12px}
+.rd-row summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--gd);list-style:none;display:inline-flex;gap:8px;align-items:center;min-height:32px}
+.rd-row summary::-webkit-details-marker{display:none}.rd-row summary::after{content:"+";font-weight:700;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;line-height:1}
+.rd-row details[open] summary::after{content:"−"}
+.rd-det{margin-top:8px;padding:14px 16px;background:var(--soft);border-radius:12px;font-size:15px}.rd-det p{margin:0 0 8px}.rd-det .row{margin-top:10px}
+.rd-link{font-weight:600;color:var(--gd)}
+@media(max-width:760px){.rd-hero{grid-template-columns:minmax(0,1fr)}.rd-sel{margin-left:0}.rd-bar{position:static}.rd-month{grid-template-columns:minmax(0,1fr)}.rd-month>header{position:static;display:flex;gap:10px;align-items:baseline;margin-bottom:14px}.rd-month header em{margin:0 0 0 auto}.rd-strip{grid-template-columns:repeat(6,minmax(0,1fr))}.rd-row{grid-template-columns:48px minmax(0,1fr);gap:12px}.rd-day b{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){.rd-s,.rd-go,.rd-m{transition:background .15s,color .15s,border-color .15s}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -270,35 +328,51 @@ function vDados(){const n=COLS.reduce((s,c)=>s+Object.keys(S[c]).length,0);
 function vRadar(){const all=Object.entries(OPS).map(([id,v])=>({...v,id}));
  const hojeD=new Date(),hoje=hojeD.toISOString().slice(0,10),novoLim=new Date(hojeD-8*864e5).toISOString().slice(0,10);
  const match=(o,k)=>k==='foco'?!!o.grupo:k==='outros'?!o.grupo:k==='hack'?o.tipo==='hackathon':k==='todos'?true:o.grupo===k;
- const f=all.filter(o=>match(o,regF)&&(!tipoF||(o.niveis||[]).includes(tipoF))&&(!yearF||(o.ordem||'').startsWith(yearF))).sort((a,b)=>(a.ordem||'9').localeCompare(b.ordem||'9'));
- const cnt=k=>all.filter(o=>match(o,k)).length;
- const cy=new Date().getFullYear(),yrs=[...new Set([cy,cy+1,cy+2,...all.map(o=>+(o.ordem||'').slice(0,4)).filter(Boolean)])].sort(),base=all.filter(o=>match(o,regF)&&(!tipoF||(o.niveis||[]).includes(tipoF))),ycnt=y=>base.filter(o=>(o.ordem||'').startsWith(y)).length,ychip=(y,l)=>`<button class="pill ${yearF===y?'on':''}" data-a="yearF" data-k="${y}" aria-pressed="${yearF===y}">${l}</button>`;
- const chip=(k,l)=>`<button class="pill ${regF===k?'on':''}" data-a="regF" data-k="${k}" aria-pressed="${regF===k}">${l} (${cnt(k)})</button>`;
- const card=o=>{const[y,m,d]=(o.ordem||'--').split('-');const conf=o.situacao!=='previsto';
-  return`<li class="card op"><span class="date">${conf&&d?`<b>${esc(d)}</b>`:'<b style="font-size:15px">~</b>'}${esc(MESES[+m-1]||'?')}${y&&y!==String(new Date().getFullYear())?' '+esc(y):''}</span><div style="flex:1">
-  <div class="row"><span class="tag t-${esc(o.tipo)}">${esc(GRUPOS[o.grupo]||TIPOS[o.tipo]||o.tipo)}</span><span class="tag t-st">${esc(SIT[o.situacao]||'')}</span>${(o.visto||'')>=novoLim?'<span class="tag new">Novo</span>':''}</div>
-  <h3 style="margin:6px 0 2px">${esc(o.nome)}</h3><div class="sm mut">${esc(o.local||'')} · ${esc(o.quando||'')}</div>
-  ${o.inscricoes?`<div class="sm" style="margin-top:6px"><b>Inscrições:</b> ${esc(o.inscricoes)}</div>`:''}
-  <div class="row" style="margin-top:6px;gap:6px">${(o.niveis||[]).map(n=>`<span class="tag lv lv-${esc(n)}">${esc(NIV[n]||n)}</span>`).join('')||'<span class="tag t-st">Nível a confirmar</span>'}</div>
-  <div class="sm" style="margin-top:4px"><b>Idade:</b> ${esc(o.idade||'a confirmar no edital')}</div>
-  ${o.publico?`<div class="sm"><b>Quem pode:</b> ${esc(o.publico)}</div>`:''}
-  ${o.nota?`<div class="sm mut" style="margin-top:4px">${esc(o.nota)}</div>`:''}
-  <div class="row" style="margin-top:8px">${/^https:\/\//.test(o.fonte||'')?`<a class="sm" href="${esc(o.fonte)}" target="_blank" rel="noopener">Fonte: ${esc(o.fonteNome||'link')}</a>`:''}${canWrite?`<button class="ghost" style="min-height:36px" data-a="opParaEvento" data-id="${esc(o.id)}">Levar para meus eventos</button>`:''}</div></div></li>`};
- const grp=(t,arr,sub)=>arr.length?`<h2 style="margin-top:26px">${t} <span class="mut sm" style="font-family:'Public Sans'">${arr.length}</span></h2>${sub?`<p class="sm mut" style="margin:4px 0 0">${sub}</p>`:''}<ul class="opl">${arr.map(card).join('')}</ul>`:'';
- const ab=f.filter(o=>o.situacao==='inscricoes'),cf=f.filter(o=>o.situacao==='confirmado'),pv=f.filter(o=>o.situacao==='previsto');
- const n0=new Date(),k0=yearF?(+yearF)*12:n0.getFullYear()*12+n0.getMonth(),by=Array.from({length:12},()=>[]);f.forEach(o=>{const[y,m]=(o.ordem||'').split('-').map(Number);const k=y*12+m-1-k0;if(y&&m&&k>=0&&k<12)by[k].push(o)});
- const lab=i=>{const k=k0+i;return MESES[k%12]+(!yearF&&(k%12===0||i===0)?' '+String(Math.floor(k/12)).slice(2):'')};
- const st=MON?`Última varredura: ${esc(fmt(MON.ultima||''))}${MON.ultima?'/'+esc((MON.ultima||'').slice(0,4)):''}${MON.resumo?' · '+esc(MON.resumo):''}`:(mode==='db'?'Aguardando a primeira varredura.':'Nenhuma oportunidade carregada ainda.');
- if(!all.length)return`<div class="card empty"><h2>Radar de oportunidades</h2><p>${opsLoaded||mode!=='db'?st:'Carregando oportunidades…'}</p></div>`;
- return`<div class="row sp"><div><h2>Hackathons, OBI e bootcamps</h2><p class="sm mut" style="margin:6px 0 0">${st}</p></div>
- <select style="width:auto" id="tipoF" aria-label="Nível"><option value="">Todos os níveis</option>${Object.entries(NIV).map(([k,l])=>`<option value="${k}" ${tipoF===k?'selected':''}>${l}</option>`).join('')}</select></div>
- <div class="chips">${chip('foco','Meu foco')}${chip('hack','Hackathons')}${chip('obi','OBI')}${chip('spaceapps','NASA Space Apps')}${chip('bootcamp','Bootcamps on-line')}${cnt('outros')?chip('outros','Outros eventos'):''}${chip('todos','Todos')}</div>
- <div class="chips" style="margin-top:8px" aria-label="Ano">${ychip('','Todos os anos')}${yrs.map(y=>ychip(String(y),y+' ('+ycnt(String(y))+')')).join('')}</div>
- <div class="card" style="margin-top:12px"><h3>${yearF?'Calendário de '+yearF:'Próximos 12 meses'}</h3><div class="mon">${by.map((l,i)=>`<div class="mo"><b>${lab(i)}${l.length?' · '+l.length:''}</b>${l.map(o=>`<span class="${esc(o.tipo)} ${o.situacao==='previsto'?'prev':''}" title="${esc(o.nome)}">${esc(o.nome)}</span>`).join('')}</div>`).join('')}</div>
- <div class="legend"><span><i class="dot" style="background:var(--hack)"></i>Hackathon</span><span><i class="dot" style="background:var(--g)"></i>Bootcamp e outros</span><span>Tracejado: mês estimado pela edição anterior</span></div></div>
- ${grp('Inscrições abertas agora',ab)}${grp('Com data confirmada',cf)}${grp('Previstos',pv,'Ainda sem data oficial: a data vem da última edição. A varredura semanal avisa quando sair o calendário de 2027.')}
- ${f.length?'':`<div class="card empty" style="margin-top:14px">${yearF?'Ainda sem eventos em '+yearF+' neste filtro. A varredura semanal inclui quando as organizações divulgarem o calendário.':'Nada neste filtro ainda.'}</div>`}
- <p class="note">O radar é atualizado toda segunda-feira por uma busca automática na web. Sempre confira datas e regras na fonte antes de inscrever a turma.</p>`}
+ const lvOk=o=>!tipoF||(o.niveis||[]).includes(tipoF);
+ const base=all.filter(o=>match(o,regF)&&lvOk(o));
+ const f=base.filter(o=>!yearF||(o.ordem||'').startsWith(yearF)).sort((a,b)=>(a.ordem||'9').localeCompare(b.ordem||'9'));
+ const cy=hojeD.getFullYear(),yrs=[...new Set([cy,cy+1,cy+2,...all.map(o=>+(o.ordem||'').slice(0,4)).filter(Boolean)])].sort();
+ const MESL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],DS=['dom','seg','ter','qua','qui','sex','sáb'];
+ const NIVC={medio:'Médio',subsequente:'Subsequente',superior:'Superior'};
+ const st=MON?`Varredura de ${esc(fmt(MON.ultima||''))}/${esc((MON.ultima||'').slice(0,4))}`:(mode==='db'?'Aguardando a primeira varredura':'Nenhum dado carregado');
+ if(!all.length)return`<div class="card empty"><h2>Radar</h2><p>${opsLoaded||mode!=='db'?st:'Carregando oportunidades…'}</p></div>`;
+ /* próximo prazo */
+ const dias=d=>Math.round((new Date(d+'T12:00:00')-new Date(hoje+'T12:00:00'))/864e5);
+ const prox=all.filter(o=>o.grupo&&/^\d{4}-\d\d-\d\d$/.test(o.ordem||'')&&o.ordem>=hoje&&o.situacao!=='previsto'&&lvOk(o)).sort((a,b)=>a.ordem.localeCompare(b.ordem))[0];
+ const quando=n=>n===0?'hoje':n===1?'amanhã':'em '+n+' dias';
+ const rot={inscricoes:'Inscrições até',confirmado:'Acontece'};
+ const nIns=base.filter(o=>o.situacao==='inscricoes').length,nCon=base.filter(o=>o.situacao==='confirmado').length,nPre=base.filter(o=>o.situacao==='previsto').length;
+ const hero=`<section class="rd-hero"><div class="rd-next">${prox?`<p class="rd-k">${esc(rot[prox.situacao])} ${esc(fmt(prox.ordem))} · ${quando(dias(prox.ordem))}</p><h2>${esc(prox.nome.replace(/\s*\(.*\)\s*$/,''))}</h2><p class="rd-sub">${esc((prox.nome.match(/\((.*)\)\s*$/)||[,''])[1])}${(prox.nome.match(/\(/)&&prox.local)?'. ':''}${esc(prox.local||'')}${prox.idade&&!/confirmar/.test(prox.idade)?' · '+esc(prox.idade):''}</p><button class="rd-go" data-a="goto" data-k="ev-${esc(prox.id)}">Ver detalhes</button>`:`<p class="rd-k">Nenhum prazo próximo</p><h2>Sem datas confirmadas nos filtros atuais</h2><p class="rd-sub">Troque o filtro ou espere a próxima varredura de segunda-feira.</p>`}</div>
+  <dl class="rd-sum"><div><dt>Inscrições abertas</dt><dd>${nIns}</dd></div><div><dt>Datas confirmadas</dt><dd>${nCon}</dd></div><div><dt>Previstos pela edição anterior</dt><dd>${nPre}</dd></div></dl></section>`;
+ /* barra de filtros */
+ const cnt=k=>all.filter(o=>match(o,k)&&lvOk(o)).length;
+ const seg=(k,l)=>`<button class="rd-s ${regF===k?'on':''}" data-a="regF" data-k="${k}" aria-pressed="${regF===k}">${l}<i>${cnt(k)}</i></button>`;
+ const ycnt=y=>base.filter(o=>(o.ordem||'').startsWith(y)).length;
+ const ys=(y,l)=>`<button class="rd-s ${yearF===y?'on':''}" data-a="yearF" data-k="${y}" aria-pressed="${yearF===y}">${l}${y?`<i>${ycnt(y)}</i>`:''}</button>`;
+ const bar=`<div class="rd-bar"><div class="rd-seg" role="group" aria-label="Tipo">${seg('foco','Meu foco')}${seg('hack','Hackathons')}${seg('obi','OBI')}${seg('spaceapps','Space Apps')}${seg('bootcamp','Bootcamps')}${cnt('outros')?seg('outros','Outros'):''}${seg('todos','Todos')}</div>
+  <div class="rd-seg" role="group" aria-label="Ano">${ys('','Todos os anos')}${yrs.map(y=>ys(String(y),String(y))).join('')}</div>
+  <label class="rd-sel"><span>Nível</span><select id="tipoF"><option value="">Todos os níveis</option>${Object.entries(NIV).map(([k,l])=>`<option value="${k}" ${tipoF===k?'selected':''}>${l}</option>`).join('')}</select></label></div>`;
+ /* tira de meses */
+ const n0=new Date(),k0=yearF?(+yearF)*12:n0.getFullYear()*12+n0.getMonth();
+ const strip=Array.from({length:12},(_,i)=>{const k=k0+i,y=Math.floor(k/12),m=k%12,key=y+'-'+String(m+1).padStart(2,'0'),ev=f.filter(o=>(o.ordem||'').startsWith(key));
+  return`<button class="rd-m ${ev.length?'has':''}" data-a="goto" data-k="m-${key}" ${ev.length?'':'disabled'} aria-label="${MESL[m]} ${y}: ${ev.length} evento${ev.length===1?'':'s'}"><b>${MES3(m)}</b><span class="rd-dots">${ev.slice(0,6).map(o=>`<i class="${o.tipo==='hackathon'?'h':'b'} ${o.situacao==='previsto'?'p':''}"></i>`).join('')}${ev.length>6?`<em>+${ev.length-6}</em>`:''}</span><small>${yearF?'':(m===0||i===0?y:'')}</small></button>`}).join('');
+ function MES3(m){return MESES[m]}
+ /* agenda */
+ const mostraNovo=all.filter(o=>(o.visto||'')>=novoLim).length<all.length/2;
+ const lvTags=o=>(o.niveis||[]).map(n=>`<span class="rd-lv lv-${esc(n)}"><i></i>${esc(NIVC[n]||n)}</span>`).join('')||'<span class="rd-lv none">Nível a confirmar</span>';
+ const row=o=>{const[y,m,d]=(o.ordem||'--').split('-');const est=o.situacao==='previsto';const wd=!est&&d?DS[new Date(o.ordem+'T12:00:00').getDay()]:'';
+  const fonte=/^https:\/\//.test(o.fonte||'')?`<a class="rd-link" href="${esc(o.fonte)}" target="_blank" rel="noopener">Abrir fonte: ${esc(o.fonteNome||'link')}</a>`:'';
+  return`<li class="rd-row ${est?'est':''} ${o.ordem<hoje?'past':''}" id="ev-${esc(o.id)}"><div class="rd-day"><b>${est?'~':esc(d||'?')}</b><span>${est?'estimado':esc(wd)}</span></div>
+  <div class="rd-main"><div class="rd-top"><span class="rd-ty ${o.tipo==='hackathon'?'h':'b'}">${esc(GRUPOS[o.grupo]||TIPOS[o.tipo]||o.tipo)}</span><span class="rd-st s-${esc(o.situacao)}">${esc(SIT[o.situacao]||'')}</span>${mostraNovo&&(o.visto||'')>=novoLim?'<span class="rd-new">Novo</span>':''}</div>
+  <h3>${esc(o.nome)}</h3><p class="rd-meta">${esc(o.local||'')}${o.quando?'. '+esc(o.quando):''}</p>
+  <div class="rd-who">${lvTags(o)}<span class="rd-age">Idade: ${esc(o.idade||'a confirmar no edital')}</span></div>
+  <details><summary>Como se inscrever e quem pode</summary><div class="rd-det">${o.inscricoes?`<p><b>Inscrição.</b> ${esc(o.inscricoes)}</p>`:''}${o.publico?`<p><b>Quem pode.</b> ${esc(o.publico)}</p>`:''}${o.nota?`<p class="mut">${esc(o.nota)}</p>`:''}<div class="row">${fonte}${canWrite?`<button class="ghost" data-a="opParaEvento" data-id="${esc(o.id)}">Levar para meus eventos</button>`:''}</div></div></details></div></li>`};
+ const meses=[...new Set(f.map(o=>(o.ordem||'').slice(0,7)))];
+ const agenda=meses.map(k=>{const[y,m]=k.split('-').map(Number),arr=f.filter(o=>(o.ordem||'').startsWith(k));
+  return`<section class="rd-month" id="m-${k}"><header><h2>${MESL[m-1]}</h2><span>${y}</span><em>${arr.length} ${arr.length===1?'evento':'eventos'}</em></header><ul>${arr.map(row).join('')}</ul></section>`}).join('');
+ const vazio=f.length?'':`<div class="card empty">${yearF?'Ainda não há eventos em '+yearF+' neste filtro. A varredura de segunda-feira inclui quando as organizações divulgarem o calendário.':'Nenhum evento neste filtro. Escolha outro tipo ou nível.'}</div>`;
+ return`${hero}${bar}<div class="rd-strip" role="group" aria-label="Meses">${strip}</div><div class="rd-legend"><span><i class="h"></i>Hackathon</span><span><i class="b"></i>Bootcamp, OBI e outros</span><span><i class="p"></i>Mês estimado pela edição anterior</span></div>
+ <div class="rd-agenda">${agenda}${vazio}</div><p class="note">${st}. O radar é atualizado toda segunda-feira por busca automática na web. Confira datas e regras na fonte antes de inscrever a turma.</p>`}
 
 function render(){const r=(location.hash||'#radar').slice(1),views={radar:vRadar,painel:vPainel,eventos:vEventos,alunos:vAlunos,ranking:vRanking,dados:vDados};const v=views[r]||vRadar;
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(views[r]?r:'radar')));
@@ -357,7 +431,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
  if(a==='abrir'){sel=id;if(location.hash!=='#eventos')location.hash='eventos';else render();scrollTo(0,0)}
  else if(a==='voltar'){sel=null;render()}
  else if(a==='fechar')fechar();
- else if(a==='regF'){regF=b.dataset.k;render()}else if(a==='yearF'){yearF=b.dataset.k;render()}
+ else if(a==='regF'){regF=b.dataset.k;render()}else if(a==='yearF'){yearF=b.dataset.k;render()}else if(a==='goto'){const t=document.getElementById(b.dataset.k);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});const d=t.querySelector('details');if(d&&t.classList.contains('rd-row'))d.open=true}}
  else if(a==='opParaEvento'&&canWrite){const o=OPS[id];if(!o)return;const t=['hackathon','maratona','olimpiada'].includes(o.tipo)?'hackathon':'bootcamp';const d=/^\d{4}-\d\d-\d\d$/.test(o.ordem||'')?o.ordem:'';
   if(arr('eventos').some(e=>e.opId===id))return toast('Já está nos seus eventos');
   put('eventos','op-'+id,{nome:o.nome,tipo:t,status:o.situacao==='inscricoes'?'inscricoes':'planejado',inicio:d,fim:d,modalidade:o.regiao==='online'?'On-line':'Presencial',local:o.local||'',organizador:o.fonteNome||'',tema:'',link:o.fonte||'',modulos:[],descricao:(o.situacao==='previsto'?'Data estimada pela edição anterior. ':'')+(o.inscricoes?'Inscrições: '+o.inscricoes+'. ':'')+(o.nota||''),opId:id});toast('Adicionado aos seus eventos')}
