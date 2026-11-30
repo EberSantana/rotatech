@@ -143,7 +143,7 @@ td input[type=number]{width:76px;min-height:36px;text-align:right}
 {
 const COLS=['eventos','alunos','equipes','inscricoes'];
 const S={eventos:{},alunos:{},equipes:{},inscricoes:{}};
-let db=null,canWrite=true,mode='local',sel=null,q='',turmaF='',regF='foco',tipoF='';
+let db=null,canWrite=true,mode='local',sel=null,q='',turmaF='',regF='foco',tipoF='',yearF='';
 const NIV={medio:'Ensino médio / Integrado',subsequente:'Técnico subsequente',superior:'Ensino superior'};
 const GRUPOS={obi:'OBI',spaceapps:'NASA Space Apps',bootcamp:'Bootcamp on-line',hackathon:'Hackathon Nordeste'};
 let OPS={},MON=null,opsLoaded=false;
@@ -270,8 +270,9 @@ function vDados(){const n=COLS.reduce((s,c)=>s+Object.keys(S[c]).length,0);
 function vRadar(){const all=Object.entries(OPS).map(([id,v])=>({...v,id}));
  const hojeD=new Date(),hoje=hojeD.toISOString().slice(0,10),novoLim=new Date(hojeD-8*864e5).toISOString().slice(0,10);
  const match=(o,k)=>k==='foco'?!!o.grupo:k==='outros'?!o.grupo:k==='hack'?o.tipo==='hackathon':k==='todos'?true:o.grupo===k;
- const f=all.filter(o=>match(o,regF)&&(!tipoF||(o.niveis||[]).includes(tipoF))).sort((a,b)=>(a.ordem||'9').localeCompare(b.ordem||'9'));
+ const f=all.filter(o=>match(o,regF)&&(!tipoF||(o.niveis||[]).includes(tipoF))&&(!yearF||(o.ordem||'').startsWith(yearF))).sort((a,b)=>(a.ordem||'9').localeCompare(b.ordem||'9'));
  const cnt=k=>all.filter(o=>match(o,k)).length;
+ const cy=new Date().getFullYear(),yrs=[...new Set([cy,cy+1,cy+2,...all.map(o=>+(o.ordem||'').slice(0,4)).filter(Boolean)])].sort(),base=all.filter(o=>match(o,regF)&&(!tipoF||(o.niveis||[]).includes(tipoF))),ycnt=y=>base.filter(o=>(o.ordem||'').startsWith(y)).length,ychip=(y,l)=>`<button class="pill ${yearF===y?'on':''}" data-a="yearF" data-k="${y}" aria-pressed="${yearF===y}">${l}</button>`;
  const chip=(k,l)=>`<button class="pill ${regF===k?'on':''}" data-a="regF" data-k="${k}" aria-pressed="${regF===k}">${l} (${cnt(k)})</button>`;
  const card=o=>{const[y,m,d]=(o.ordem||'--').split('-');const conf=o.situacao!=='previsto';
   return`<li class="card op"><span class="date">${conf&&d?`<b>${esc(d)}</b>`:'<b style="font-size:15px">~</b>'}${esc(MESES[+m-1]||'?')}${y&&y!==String(new Date().getFullYear())?' '+esc(y):''}</span><div style="flex:1">
@@ -285,17 +286,18 @@ function vRadar(){const all=Object.entries(OPS).map(([id,v])=>({...v,id}));
   <div class="row" style="margin-top:8px">${/^https:\/\//.test(o.fonte||'')?`<a class="sm" href="${esc(o.fonte)}" target="_blank" rel="noopener">Fonte: ${esc(o.fonteNome||'link')}</a>`:''}${canWrite?`<button class="ghost" style="min-height:36px" data-a="opParaEvento" data-id="${esc(o.id)}">Levar para meus eventos</button>`:''}</div></div></li>`};
  const grp=(t,arr,sub)=>arr.length?`<h2 style="margin-top:26px">${t} <span class="mut sm" style="font-family:'Public Sans'">${arr.length}</span></h2>${sub?`<p class="sm mut" style="margin:4px 0 0">${sub}</p>`:''}<ul class="opl">${arr.map(card).join('')}</ul>`:'';
  const ab=f.filter(o=>o.situacao==='inscricoes'),cf=f.filter(o=>o.situacao==='confirmado'),pv=f.filter(o=>o.situacao==='previsto');
- const n0=new Date(),k0=n0.getFullYear()*12+n0.getMonth(),by=Array.from({length:12},()=>[]);f.forEach(o=>{const[y,m]=(o.ordem||'').split('-').map(Number);const k=y*12+m-1-k0;if(y&&m&&k>=0&&k<12)by[k].push(o)});
- const lab=i=>{const k=k0+i;return MESES[k%12]+(k%12===0||i===0?' '+String(Math.floor(k/12)).slice(2):'')};
+ const n0=new Date(),k0=yearF?(+yearF)*12:n0.getFullYear()*12+n0.getMonth(),by=Array.from({length:12},()=>[]);f.forEach(o=>{const[y,m]=(o.ordem||'').split('-').map(Number);const k=y*12+m-1-k0;if(y&&m&&k>=0&&k<12)by[k].push(o)});
+ const lab=i=>{const k=k0+i;return MESES[k%12]+(!yearF&&(k%12===0||i===0)?' '+String(Math.floor(k/12)).slice(2):'')};
  const st=MON?`Última varredura: ${esc(fmt(MON.ultima||''))}${MON.ultima?'/'+esc((MON.ultima||'').slice(0,4)):''}${MON.resumo?' · '+esc(MON.resumo):''}`:(mode==='db'?'Aguardando a primeira varredura.':'Nenhuma oportunidade carregada ainda.');
  if(!all.length)return`<div class="card empty"><h2>Radar de oportunidades</h2><p>${opsLoaded||mode!=='db'?st:'Carregando oportunidades…'}</p></div>`;
  return`<div class="row sp"><div><h2>Hackathons, OBI e bootcamps</h2><p class="sm mut" style="margin:6px 0 0">${st}</p></div>
  <select style="width:auto" id="tipoF" aria-label="Nível"><option value="">Todos os níveis</option>${Object.entries(NIV).map(([k,l])=>`<option value="${k}" ${tipoF===k?'selected':''}>${l}</option>`).join('')}</select></div>
  <div class="chips">${chip('foco','Meu foco')}${chip('hack','Hackathons')}${chip('obi','OBI')}${chip('spaceapps','NASA Space Apps')}${chip('bootcamp','Bootcamps on-line')}${cnt('outros')?chip('outros','Outros eventos'):''}${chip('todos','Todos')}</div>
- <div class="card" style="margin-top:12px"><h3>Próximos 12 meses</h3><div class="mon">${by.map((l,i)=>`<div class="mo"><b>${lab(i)}${l.length?' · '+l.length:''}</b>${l.map(o=>`<span class="${esc(o.tipo)} ${o.situacao==='previsto'?'prev':''}" title="${esc(o.nome)}">${esc(o.nome)}</span>`).join('')}</div>`).join('')}</div>
+ <div class="chips" style="margin-top:8px" aria-label="Ano">${ychip('','Todos os anos')}${yrs.map(y=>ychip(String(y),y+' ('+ycnt(String(y))+')')).join('')}</div>
+ <div class="card" style="margin-top:12px"><h3>${yearF?'Calendário de '+yearF:'Próximos 12 meses'}</h3><div class="mon">${by.map((l,i)=>`<div class="mo"><b>${lab(i)}${l.length?' · '+l.length:''}</b>${l.map(o=>`<span class="${esc(o.tipo)} ${o.situacao==='previsto'?'prev':''}" title="${esc(o.nome)}">${esc(o.nome)}</span>`).join('')}</div>`).join('')}</div>
  <div class="legend"><span><i class="dot" style="background:var(--hack)"></i>Hackathon</span><span><i class="dot" style="background:var(--g)"></i>Bootcamp e outros</span><span>Tracejado: mês estimado pela edição anterior</span></div></div>
  ${grp('Inscrições abertas agora',ab)}${grp('Com data confirmada',cf)}${grp('Previstos',pv,'Ainda sem data oficial: a data vem da última edição. A varredura semanal avisa quando sair o calendário de 2027.')}
- ${f.length?'':'<div class="card empty" style="margin-top:14px">Nada neste filtro ainda.</div>'}
+ ${f.length?'':`<div class="card empty" style="margin-top:14px">${yearF?'Ainda sem eventos em '+yearF+' neste filtro. A varredura semanal inclui quando as organizações divulgarem o calendário.':'Nada neste filtro ainda.'}</div>`}
  <p class="note">O radar é atualizado toda segunda-feira por uma busca automática na web. Sempre confira datas e regras na fonte antes de inscrever a turma.</p>`}
 
 function render(){const r=(location.hash||'#radar').slice(1),views={radar:vRadar,painel:vPainel,eventos:vEventos,alunos:vAlunos,ranking:vRanking,dados:vDados};const v=views[r]||vRadar;
@@ -355,7 +357,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
  if(a==='abrir'){sel=id;if(location.hash!=='#eventos')location.hash='eventos';else render();scrollTo(0,0)}
  else if(a==='voltar'){sel=null;render()}
  else if(a==='fechar')fechar();
- else if(a==='regF'){regF=b.dataset.k;render()}
+ else if(a==='regF'){regF=b.dataset.k;render()}else if(a==='yearF'){yearF=b.dataset.k;render()}
  else if(a==='opParaEvento'&&canWrite){const o=OPS[id];if(!o)return;const t=['hackathon','maratona','olimpiada'].includes(o.tipo)?'hackathon':'bootcamp';const d=/^\d{4}-\d\d-\d\d$/.test(o.ordem||'')?o.ordem:'';
   if(arr('eventos').some(e=>e.opId===id))return toast('Já está nos seus eventos');
   put('eventos','op-'+id,{nome:o.nome,tipo:t,status:o.situacao==='inscricoes'?'inscricoes':'planejado',inicio:d,fim:d,modalidade:o.regiao==='online'?'On-line':'Presencial',local:o.local||'',organizador:o.fonteNome||'',tema:'',link:o.fonte||'',modulos:[],descricao:(o.situacao==='previsto'?'Data estimada pela edição anterior. ':'')+(o.inscricoes?'Inscrições: '+o.inscricoes+'. ':'')+(o.nota||''),opId:id});toast('Adicionado aos seus eventos')}
