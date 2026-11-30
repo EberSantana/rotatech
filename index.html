@@ -463,7 +463,7 @@ addEventListener('hashchange',()=>{if(location.hash!=='#eventos')sel=null;render
 
 /* ---------- início ---------- */
 loadLocal();setSync('Modo local (este navegador)');render();
-fetch('oportunidades.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&mode!=='db'){OPS=j.oportunidades||{};MON=j.monitor||null;opsLoaded=true;render()}}).catch(()=>{if(mode!=='db'){opsLoaded=true;render()}});
+(window.__DADOS__?Promise.resolve(window.__DADOS__):fetch('oportunidades.json',{cache:'no-store'}).then(r=>r.ok?r.json():null)).then(j=>{if(j&&mode!=='db'){OPS=j.oportunidades||{};MON=j.monitor||null;opsLoaded=true;render()}}).catch(()=>{if(mode!=='db'){opsLoaded=true;render()}});
 (async()=>{if(!window.claude||!window.claude.use)return;
  const d=await window.claude.use('db');if(!d)return;db=d;mode='db';setSync('Sincronizando…');
  try{const u=await window.claude.use('user');if(u&&u.canEdit){const ce=await u.canEdit();if(ce===false)canWrite=false}}catch(e){}
