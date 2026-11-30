@@ -2,8 +2,6 @@
 
 Radar de oportunidades para os alunos do Curso de Informática do **IFS Campus Tobias Barreto**: OBI, NASA Space Apps Challenge e bootcamps on-line gratuitos, com nível de ensino e regra de idade em cada evento.
 
-Site (atualiza em até 5 minutos após cada envio): https://script.google.com/macros/s/AKfycbxO-k0v7Mr2QQvCRTXUUR-NUbQ04885zXJK6rN91D-pFef0uurl87C1AjGr1_Czb0VZCQ/exec
-
 Cópia no GitHub Pages (pode demorar mais para atualizar): https://ebersantana.github.io/rotatech/
 
 O site principal roda em um Google Apps Script que lê `index.html` e `oportunidades.json` direto deste repositório.
