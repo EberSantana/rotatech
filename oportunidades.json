@@ -1,7 +1,7 @@
 {
  "monitor": {
-  "ultima": "2026-11-30",
-  "resumo": "foco em OBI, Space Apps e bootcamps on-line",
+  "ultima": "2026-12-07",
+  "resumo": "31 itens; HACK IA++ passou para a próxima edição prevista; bootcamp Neo4j da DIO fecha em 13/12; calendário da OBI 2027 e Space Apps 2027 ainda não saíram",
   "proxima": "segunda-feira"
  },
  "oportunidades": {
@@ -549,25 +549,6 @@
    "uf": "Online",
    "visto": "2026-11-28"
   },
-  "hack-ia-2026": {
-   "regiao": "nordeste",
-   "tipo": "hackathon",
-   "uf": "SE",
-   "grupo": "hackathon",
-   "visto": "2026-11-30",
-   "nome": "HACK IA++ 2026 (Innovation Hub UFS / SergipeTec / Sebrae)",
-   "local": "Híbrido; Demo Day no Quality Hotel, Aracaju/SE",
-   "situacao": "confirmado",
-   "quando": "23/11 a 03/12/2026 (Demo Day em 03/12)",
-   "ordem": "2026-12-03",
-   "inscricoes": "não informado na página; consultar Innovation Hub/SergipeTec",
-   "publico": "estudantes, profissionais, empreendedores e interessados em tecnologia",
-   "niveis": [],
-   "idade": "não informada; confirmar com a organização",
-   "nota": "2ª edição, foco em soluções de IA para empresas. Em andamento: se houver equipe, confirmar se ainda aceitam inscrições.",
-   "fonte": "https://sergipetec.org.br/sergipetec-e-parceiro-da-segunda-edicao-do-hack-ia-2026-que-incentiva-solucoes-inovadoras-com-inteligencia-artificial/",
-   "fonteNome": "SergipeTec"
-  },
   "hackathon-ifs-aracaju-2027": {
    "regiao": "nordeste",
    "tipo": "hackathon",
@@ -631,6 +612,48 @@
    "nota": "Restrito à rede ESTADUAL: alunos do IFS (federal) provavelmente não são elegíveis, vale confirmar no edital. Categorias Ideação e Programação.",
    "fonte": "https://seduc.se.gov.br/governo-de-sergipe-abre-inscricoes-para-o-educkathon-2026/",
    "fonteNome": "Seduc/SE"
+  },
+  "hack-ia-2027": {
+   "regiao": "nordeste",
+   "tipo": "hackathon",
+   "uf": "SE",
+   "grupo": "hackathon",
+   "visto": "2026-12-07",
+   "nome": "HACK IA++ (Innovation Hub UFS / SergipeTec / Sebrae)",
+   "local": "Híbrido; Demo Day no Quality Hotel, Aracaju/SE",
+   "situacao": "previsto",
+   "quando": "~nov a dez/2027 (2026: 23/11 a 03/12, Demo Day em 03/12)",
+   "ordem": "2027-12-03",
+   "inscricoes": "a confirmar quando a organização divulgar a 3ª edição",
+   "publico": "estudantes, profissionais, empreendedores e interessados em tecnologia",
+   "niveis": [],
+   "idade": "não informada; confirmar com a organização",
+   "nota": "A 2ª edição terminou com o Demo Day de 03/12/2026 (Aracaju). Data da próxima é estimativa pela edição anterior; acompanhar Innovation Hub UFS e SergipeTec.",
+   "fonte": "https://sergipetec.org.br/sergipetec-e-parceiro-da-segunda-edicao-do-hack-ia-2026-que-incentiva-solucoes-inovadoras-com-inteligencia-artificial/",
+   "fonteNome": "SergipeTec"
+  },
+  "dio-neo4j-certification": {
+   "grupo": "bootcamp",
+   "nome": "Bootcamp Neo4j Certification (Neo4j + DIO)",
+   "tipo": "bootcamp",
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "situacao": "inscricoes",
+   "quando": "24 h, com mentorias ao vivo; inscrições até 13/12/2026",
+   "ordem": "2026-12-13",
+   "inscricoes": "até 13/12/2026, na DIO (5 mil bolsas)",
+   "publico": "sem exigência de experiência ou conhecimento prévio em bancos de dados",
+   "niveis": [
+    "medio",
+    "subsequente",
+    "superior"
+   ],
+   "idade": "a página não informa idade mínima; conferir na página da DIO",
+   "nota": "Bancos de dados em grafos com certificação internacional; combina com Banco de Dados do Subsequente. Fecha em 6 dias.",
+   "fonte": "https://www.dio.me/bootcamp/neo4j-certification",
+   "fonteNome": "DIO (via Educa Mais Brasil, 27/11/2026)",
+   "visto": "2026-12-07"
   }
  }
 }
