@@ -374,7 +374,7 @@ function vRadar(){const all=Object.entries(OPS).map(([id,v])=>({...v,id}));
   return`<section class="rd-month" id="m-${k}"><header><h2>${MESL[m-1]}</h2><span>${y}</span><em>${arr.length} ${arr.length===1?'evento':'eventos'}</em></header><ul>${arr.map(row).join('')}</ul></section>`}).join('');
  const vazio=f.length?'':`<div class="card empty">${yearF?'Ainda não há eventos em '+yearF+' neste filtro. A varredura de segunda-feira inclui quando as organizações divulgarem o calendário.':'Nenhum evento neste filtro. Escolha outro tipo ou nível.'}</div>`;
  return`${hero}${bar}<div class="rd-strip" role="group" aria-label="Meses">${strip}</div><div class="rd-legend"><span><i class="h"></i>Hackathon</span><span><i class="b"></i>Bootcamp, OBI e outros</span><span><i class="p"></i>Mês estimado pela edição anterior</span></div>
- <div class="rd-agenda">${agenda}${vazio}</div><p class="note rd-fim">${st}. O radar é atualizado toda segunda-feira por busca automática na web. Confira datas e regras na fonte antes de inscrever a turma.</p>`}
+ <div class="rd-agenda">${agenda}${vazio}</div><p class="note rd-fim">${st}. O radar é atualizado toda segunda-feira por busca automática na web.<br>Confira datas e regras na fonte antes de inscrever a turma.</p>`}
 
 function render(){const r=(location.hash||'#radar').slice(1),views={radar:vRadar,painel:vPainel,eventos:vEventos,alunos:vAlunos,ranking:vRanking,dados:vDados};const v=views[r]||vRadar;
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(views[r]?r:'radar')));
