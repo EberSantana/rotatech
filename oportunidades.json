@@ -1,7 +1,7 @@
 {
  "monitor": {
-  "ultima": "2026-12-07",
-  "resumo": "31 itens; HACK IA++ passou para a próxima edição prevista; bootcamp Neo4j da DIO fecha em 13/12; calendário da OBI 2027 e Space Apps 2027 ainda não saíram",
+  "ultima": "2026-12-14",
+  "resumo": "32 itens; 2 bootcamps DIO novos (AWS Cibersegurança e Bradesco Agentes de IA, até 31/12); Neo4j removido (fechou 13/12); calendário da OBI 2027 e Space Apps 2027 ainda não saíram",
   "proxima": "segunda-feira"
  },
  "oportunidades": {
@@ -632,28 +632,43 @@
    "fonte": "https://sergipetec.org.br/sergipetec-e-parceiro-da-segunda-edicao-do-hack-ia-2026-que-incentiva-solucoes-inovadoras-com-inteligencia-artificial/",
    "fonteNome": "SergipeTec"
   },
-  "dio-neo4j-certification": {
+  "dio-aws-ciberseguranca": {
    "grupo": "bootcamp",
-   "nome": "Bootcamp Neo4j Certification (Neo4j + DIO)",
+   "nome": "Bootcamp AWS: Cibersegurança (AWS + DIO)",
    "tipo": "bootcamp",
    "regiao": "online",
    "uf": "Online",
    "local": "On-line",
    "situacao": "inscricoes",
-   "quando": "24 h, com mentorias ao vivo; inscrições até 13/12/2026",
-   "ordem": "2026-12-13",
-   "inscricoes": "até 13/12/2026, na DIO (5 mil bolsas)",
-   "publico": "sem exigência de experiência ou conhecimento prévio em bancos de dados",
-   "niveis": [
-    "medio",
-    "subsequente",
-    "superior"
-   ],
-   "idade": "a página não informa idade mínima; conferir na página da DIO",
-   "nota": "Bancos de dados em grafos com certificação internacional; combina com Banco de Dados do Subsequente. Fecha em 6 dias.",
-   "fonte": "https://www.dio.me/bootcamp/neo4j-certification",
-   "fonteNome": "DIO (via Educa Mais Brasil, 27/11/2026)",
-   "visto": "2026-12-07"
+   "quando": "on-line, no próprio ritmo; inscrições até 31/12/2026",
+   "ordem": "2026-12-31",
+   "inscricoes": "até 31/12/2026, na DIO (5 mil bolsas)",
+   "publico": "não exige conhecimento prévio; indicado para quem está começando em segurança da informação",
+   "niveis": [],
+   "idade": "a confirmar no edital",
+   "nota": "Casa com Segurança da Informação; a página da DIO mostra contador de vagas gratuitas, então vale se inscrever logo (dio.me/bootcamp/aws-ciberseguranca).",
+   "fonte": "https://catracalivre.com.br/educacao/dio-abre-15-mil-bolsas-gratuitas-em-cursos-de-ciberseguranca-ia-e-dados/",
+   "fonteNome": "Catraca Livre (08/12/2026), com link para a DIO",
+   "visto": "2026-12-14"
+  },
+  "dio-bradesco-agentes-ia": {
+   "grupo": "bootcamp",
+   "nome": "Bootcamp Bradesco: Agentes de IA do Zero à Prática (Bradesco + DIO)",
+   "tipo": "bootcamp",
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "situacao": "inscricoes",
+   "quando": "55 h, on-line; inscrições até 31/12/2026",
+   "ordem": "2026-12-31",
+   "inscricoes": "até 31/12/2026, na DIO (5 mil bolsas)",
+   "publico": "não exige conhecimento prévio; indicado para quem está começando em programação e IA",
+   "niveis": [],
+   "idade": "a confirmar no edital",
+   "nota": "Introdução prática a agentes de IA (dio.me/bootcamp/bradesco-agentes-de-ia-do-zero-a-pratica).",
+   "fonte": "https://catracalivre.com.br/educacao/dio-abre-15-mil-bolsas-gratuitas-em-cursos-de-ciberseguranca-ia-e-dados/",
+   "fonteNome": "Catraca Livre (08/12/2026), com link para a DIO",
+   "visto": "2026-12-14"
   }
  }
 }
