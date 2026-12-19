@@ -178,6 +178,14 @@ nav a.on{border-color:var(--hack)}
 .rd-row summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--gd);list-style:none;display:inline-flex;gap:8px;align-items:center;min-height:32px}
 .rd-row summary::-webkit-details-marker{display:none}.rd-row summary::after{content:"+";font-weight:700;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;line-height:1}
 .rd-row details[open] summary::after{content:"−"}
+.rd-est-tag{font-size:12px;font-weight:800;color:light-dark(#4a3200,#1a1200);background:light-dark(#ffd666,#f2b44b);border-radius:999px;padding:3px 10px}
+.rd-vag-tag{font-size:12px;font-weight:700;color:var(--gd);border:1px solid currentColor;border-radius:999px;padding:2px 9px}
+.rd-est{margin:12px 0 0;padding:12px 14px;border-left:4px solid var(--amb);background:light-dark(#fff4cc,#2e2410);color:light-dark(#3d2a00,#ffe3a6);border-radius:0 10px 10px 0;font-size:15px;line-height:1.5;max-width:70ch}
+.rd-vag{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--gd);background:var(--soft);border-radius:0 10px 10px 0;font-size:14px;line-height:1.5;max-width:70ch}
+.rd-est a,.rd-vag a{color:inherit;font-weight:600;white-space:nowrap}
+.rd-obj{margin:12px 0 0;font-size:15px;line-height:1.5;max-width:70ch}
+.rd-month .rd-gan{margin:0 0 4px;padding-left:20px;line-height:1.5;list-style:disc}.rd-gan li{margin:3px 0}
+.rd-row details+details{margin-top:4px}
 .rd-det{margin-top:8px;padding:14px 16px;background:var(--soft);border-radius:12px;font-size:15px}.rd-det p{margin:0 0 8px}.rd-det .row{margin-top:10px}
 .rd-link{font-weight:600;color:var(--gd)}
 @media(max-width:760px){.rd-hero{grid-template-columns:minmax(0,1fr)}.rd-sel{margin-left:0}.rd-bar{position:static}.rd-month{grid-template-columns:minmax(0,1fr)}.rd-month>header{position:static;display:flex;gap:10px;align-items:baseline;margin-bottom:14px}.rd-month header em{margin:0 0 0 auto}.rd-strip{grid-template-columns:repeat(6,minmax(0,1fr))}.rd-row{grid-template-columns:48px minmax(0,1fr);gap:12px}.rd-day b{font-size:30px}}
@@ -205,9 +213,10 @@ const COLS=['eventos','alunos','equipes','inscricoes'];
 const S={eventos:{},alunos:{},equipes:{},inscricoes:{}};
 let db=null,canWrite=true,mode='local',sel=null,q='',turmaF='',regF='foco',tipoF='',yearF='';
 const NIV={medio:'Ensino médio / Integrado',subsequente:'Técnico subsequente',superior:'Ensino superior'};
-const GRUPOS={obi:'OBI',spaceapps:'NASA Space Apps',bootcamp:'Bootcamp on-line',hackathon:'Hackathon Nordeste'};
+const GRUPOS={obi:'OBI',spaceapps:'NASA Space Apps',bootcamp:'Bootcamp on-line',hackathon:'Hackathon Nordeste',online:'Evento on-line'};
+const grpNome=o=>o.grupo==='hackathon'&&o.regiao==='online'?'Hackathon on-line':(GRUPOS[o.grupo]||TIPOS[o.tipo]||o.tipo);
 let OPS={},MON=null,opsLoaded=false;
-const TIPOS={hackathon:'Hackathon',bootcamp:'Bootcamp',maratona:'Maratona de programação',olimpiada:'Olimpíada',conferencia:'Conferência'};
+const TIPOS={hackathon:'Hackathon',bootcamp:'Bootcamp',maratona:'Maratona de programação',olimpiada:'Olimpíada',conferencia:'Conferência',evento:'Evento ou workshop'};
 const SIT={inscricoes:'Inscrições abertas',confirmado:'Confirmado',previsto:'Previsto'};
 const ETAPAS=[['ideia','Ideação'],['prototipo','Protótipo'],['mvp','MVP'],['pitch','Pitch'],['entrega','Entrega']];
 const NOTAS=[['inovacao','Inovação'],['tecnica','Técnica'],['impacto','Impacto'],['apres','Pitch']];
@@ -351,7 +360,7 @@ function vRadar(){const all=Object.entries(OPS).map(([id,v])=>({...v,id}));
  const seg=(k,l)=>`<button class="rd-s ${regF===k?'on':''}" data-a="regF" data-k="${k}" aria-pressed="${regF===k}">${l}<i>${cnt(k)}</i></button>`;
  const ycnt=y=>base.filter(o=>(o.ordem||'').startsWith(y)).length;
  const ys=(y,l)=>`<button class="rd-s ${yearF===y?'on':''}" data-a="yearF" data-k="${y}" aria-pressed="${yearF===y}">${l}${y?`<i>${ycnt(y)}</i>`:''}</button>`;
- const bar=`<div class="rd-bar"><div class="rd-seg" role="group" aria-label="Tipo">${seg('foco','Meu foco')}${seg('hack','Hackathons')}${seg('obi','OBI')}${seg('spaceapps','Space Apps')}${seg('bootcamp','Bootcamps')}${cnt('outros')?seg('outros','Outros'):''}${seg('todos','Todos')}</div>
+ const bar=`<div class="rd-bar"><div class="rd-seg" role="group" aria-label="Tipo">${seg('foco','Meu foco')}${seg('hack','Hackathons')}${seg('obi','OBI')}${seg('spaceapps','Space Apps')}${seg('bootcamp','Bootcamps')}${seg('online','Eventos on-line')}${cnt('outros')?seg('outros','Outros'):''}${seg('todos','Todos')}</div>
   <div class="rd-seg" role="group" aria-label="Ano">${ys('','Todos os anos')}${yrs.map(y=>ys(String(y),String(y))).join('')}</div>
   <label class="rd-sel"><span>Nível</span><select id="tipoF"><option value="">Todos os níveis</option>${Object.entries(NIV).map(([k,l])=>`<option value="${k}" ${tipoF===k?'selected':''}>${l}</option>`).join('')}</select></label></div>`;
  /* tira de meses */
@@ -365,15 +374,19 @@ function vRadar(){const all=Object.entries(OPS).map(([id,v])=>({...v,id}));
  const row=o=>{const[y,m,d]=(o.ordem||'--').split('-');const est=o.situacao==='previsto';const wd=!est&&d?DS[new Date(o.ordem+'T12:00:00').getDay()]:'';
   const fonte=/^https:\/\//.test(o.fonte||'')?`<a class="rd-link" href="${esc(o.fonte)}" target="_blank" rel="noopener">Abrir fonte: ${esc(o.fonteNome||'link')}</a>`:'';
   return`<li class="rd-row ${est?'est':''} ${o.ordem<hoje?'past':''}" id="ev-${esc(o.id)}"><div class="rd-day"><b>${est?'~':esc(d||'?')}</b><span>${est?'estimado':esc(wd)}</span></div>
-  <div class="rd-main"><div class="rd-top"><span class="rd-ty ${o.tipo==='hackathon'?'h':'b'}">${esc(GRUPOS[o.grupo]||TIPOS[o.tipo]||o.tipo)}</span><span class="rd-st s-${esc(o.situacao)}">${esc(SIT[o.situacao]||'')}</span>${mostraNovo&&(o.visto||'')>=novoLim?'<span class="rd-new">Novo</span>':''}</div>
+  <div class="rd-main"><div class="rd-top"><span class="rd-ty ${o.tipo==='hackathon'?'h':'b'}">${esc(grpNome(o))}</span><span class="rd-st s-${esc(o.situacao)}">${esc(SIT[o.situacao]||'')}</span>${o.estagio?'<span class="rd-est-tag">★ Oferece estágio</span>':o.vagas?'<span class="rd-vag-tag">Ponte para vagas</span>':''}${mostraNovo&&(o.visto||'')>=novoLim?'<span class="rd-new">Novo</span>':''}</div>
   <h3>${esc(o.nome)}</h3><p class="rd-meta">${esc(o.local||'')}${o.quando?'. '+esc(o.quando):''}</p>
   <div class="rd-who">${lvTags(o)}<span class="rd-age">Idade: ${esc(o.idade||'a confirmar no edital')}</span></div>
+  ${o.estagio?`<div class="rd-est"><b>★ Estágio.</b> ${esc(o.estagio.texto)}${/^https:\/\//.test(o.estagio.fonte||'')?` <a href="${esc(o.estagio.fonte)}" target="_blank" rel="noopener">Fonte: ${esc(o.estagio.fonteNome||'link')}</a>`:''}</div>`:''}
+  ${o.vagas?`<div class="rd-vag"><b>Ponte para vagas.</b> ${esc(o.vagas.texto)}${/^https:\/\//.test(o.vagas.fonte||'')?` <a href="${esc(o.vagas.fonte)}" target="_blank" rel="noopener">Fonte: ${esc(o.vagas.fonteNome||'link')}</a>`:''}</div>`:''}
+  ${o.objetivo?`<p class="rd-obj"><b>Objetivo.</b> ${esc(o.objetivo)}</p>`:''}
+  ${o.serve||(o.ganho||[]).length?`<details><summary>Para que serve e o que o aluno ganha</summary><div class="rd-det">${o.serve?`<p><b>Para que serve.</b> ${esc(o.serve)}</p>`:''}${(o.ganho||[]).length?`<p><b>O que o aluno ganha</b></p><ul class="rd-gan">${[].concat(o.ganho).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}</div></details>`:''}
   <details><summary>Como se inscrever e quem pode</summary><div class="rd-det">${o.inscricoes?`<p><b>Inscrição.</b> ${esc(o.inscricoes)}</p>`:''}${o.publico?`<p><b>Quem pode.</b> ${esc(o.publico)}</p>`:''}${o.nota?`<p class="mut">${esc(o.nota)}</p>`:''}<div class="row">${fonte}${canWrite?`<button class="ghost" data-a="opParaEvento" data-id="${esc(o.id)}">Levar para meus eventos</button>`:''}</div></div></details></div></li>`};
  const meses=[...new Set(f.map(o=>(o.ordem||'').slice(0,7)))];
  const agenda=meses.map(k=>{const[y,m]=k.split('-').map(Number),arr=f.filter(o=>(o.ordem||'').startsWith(k));
   return`<section class="rd-month" id="m-${k}"><header><h2>${MESL[m-1]}</h2><span>${y}</span><em>${arr.length} ${arr.length===1?'evento':'eventos'}</em></header><ul>${arr.map(row).join('')}</ul></section>`}).join('');
  const vazio=f.length?'':`<div class="card empty">${yearF?'Ainda não há eventos em '+yearF+' neste filtro. A varredura de segunda-feira inclui quando as organizações divulgarem o calendário.':'Nenhum evento neste filtro. Escolha outro tipo ou nível.'}</div>`;
- return`${hero}${bar}<div class="rd-strip" role="group" aria-label="Meses">${strip}</div><div class="rd-legend"><span><i class="h"></i>Hackathon</span><span><i class="b"></i>Bootcamp, OBI e outros</span><span><i class="p"></i>Mês estimado pela edição anterior</span></div>
+ return`${hero}${bar}<div class="rd-strip" role="group" aria-label="Meses">${strip}</div><div class="rd-legend"><span><i class="h"></i>Hackathon</span><span><i class="b"></i>Bootcamp, OBI, eventos on-line e outros</span><span><i class="p"></i>Mês estimado pela edição anterior</span></div>
  <div class="rd-agenda">${agenda}${vazio}</div><p class="note rd-fim">${st}. O radar é atualizado toda segunda-feira por busca automática na web.<br>Confira datas e regras na fonte antes de inscrever a turma.</p>`}
 
 function render(){const r=(location.hash||'#radar').slice(1),views={radar:vRadar,painel:vPainel,eventos:vEventos,alunos:vAlunos,ranking:vRanking,dados:vDados};const v=views[r]||vRadar;

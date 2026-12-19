@@ -1,7 +1,7 @@
 {
  "monitor": {
-  "ultima": "2026-12-14",
-  "resumo": "32 itens; 2 bootcamps DIO novos (AWS Cibersegurança e Bradesco Agentes de IA, até 31/12); Neo4j removido (fechou 13/12); calendário da OBI 2027 e Space Apps 2027 ainda não saíram",
+  "ultima": "2026-12-19",
+  "resumo": "39 itens; novo grupo de eventos e workshops on-line (Samsung Ocean, NLW, Imersões Alura) e 4 hackathons on-line para estudantes; todos os itens com objetivo, para que serve e ganho do aluno; destaque para bootcamps com estágio (Avanti) ou ponte para vagas (DIO, ONE, Porto Digital)",
   "proxima": "segunda-feira"
  },
  "oportunidades": {
@@ -21,7 +21,14 @@
    "situacao": "confirmado",
    "tipo": "conferencia",
    "uf": "AL",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Conferência da comunidade hacker e de segurança da informação.",
+   "serve": "Reúne palestras e atividades práticas, como CTF, sobre segurança ofensiva e defensiva.",
+   "ganho": [
+    "Contato com profissionais de segurança",
+    "Prática de CTF",
+    "Complemento da disciplina de Segurança da Informação"
+   ]
   },
   "avanti-bootcamp-2027": {
    "fonte": "https://revistakdea360.com.br/noticia/39568/instituto-atlantico-abre-o-ciclo-do-avanti-bootcamp-2026-com-inscricoes-ate-o-dia-23-de-dezembro",
@@ -42,7 +49,20 @@
    "situacao": "previsto",
    "tipo": "bootcamp",
    "uf": "CE",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Bootcamp gratuito do Instituto Atlântico (Fortaleza), com aulas ao vivo on-line.",
+   "serve": "Forma pessoas em várias trilhas de tecnologia, ligadas às demandas de um instituto de pesquisa e inovação.",
+   "ganho": [
+    "Chance de estágio remunerado na Residência Técnica para os 10% melhores de cada trilha",
+    "Formação de 80 h com aulas ao vivo",
+    "Certificado com 75% de presença",
+    "Contato com um dos principais institutos de tecnologia do Nordeste"
+   ],
+   "estagio": {
+    "texto": "Em 2026, quem terminou com 75% de presença e média 7 pôde disputar a Residência Técnica, com estágio remunerado, reservada aos 10% melhores de cada trilha. Os demais concluintes recebem certificado e podem ser contratados por empresas parceiras.",
+    "fonte": "https://casado.dev/avanti-bootcamp-2026-dados-ia-devops-424-vagas-gratis-inscricao",
+    "fonteNome": "Casa do Dev (ciclo 2026)"
+   }
   },
   "btx-bahia-2027": {
    "fonte": "https://www.ba.gov.br/comunicacao/noticias/2026-11/385433/secti-e-sebrae-lancam-hackathon-para-desenvolver-solucoes-para-o-futebol",
@@ -61,7 +81,14 @@
    "tipo": "hackathon",
    "uf": "BA",
    "visto": "2026-11-28",
-   "grupo": "hackathon"
+   "grupo": "hackathon",
+   "objetivo": "Hackathon do Bahia Tech Experience, evento de tecnologia da Secti-BA com o Sebrae.",
+   "serve": "As equipes resolvem um desafio temático em Salvador; em 2026 o tema foi o futebol feminino e a Copa de 2027.",
+   "ganho": [
+    "Prêmios em dinheiro para as melhores equipes",
+    "Participação em um grande evento de tecnologia da Bahia",
+    "Contato com governo, Sebrae e startups"
+   ]
   },
   "campus-party-weekend-aracaju": {
    "fonte": "https://movimentoeconomico.com.br/?p=100715",
@@ -83,7 +110,14 @@
    "situacao": "previsto",
    "tipo": "conferencia",
    "uf": "SE",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Edição regional da Campus Party, festival de tecnologia, inovação e cultura digital, em Aracaju.",
+   "serve": "Reúne palestras, oficinas, hackathons e ideathons em poucos dias, com público de estudantes e profissionais.",
+   "ganho": [
+    "Palestras e oficinas sobre tendências de tecnologia",
+    "Chance de participar de hackathons e ideathons dentro do evento",
+    "Networking com empresas e comunidades de tecnologia"
+   ]
   },
   "dio-continuo": {
    "fonte": "https://casado.dev/cursos/dio-bootcamps-gratuitos-certificado-inscricoes-abertas",
@@ -106,7 +140,19 @@
    "situacao": "inscricoes",
    "tipo": "bootcamp",
    "uf": "Online",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Bootcamps gratuitos da DIO, patrocinados por empresas, que abrem turmas novas quase todo mês.",
+   "serve": "Trilhas on-line de programação, dados e nuvem, com projetos práticos e certificado. Empresas parceiras usam os bootcamps para encontrar talentos.",
+   "ganho": [
+    "Formação gratuita com certificado",
+    "Projetos práticos publicados no GitHub para o portfólio",
+    "Visibilidade para as empresas parceiras e vagas divulgadas pela DIO"
+   ],
+   "vagas": {
+    "texto": "Quem conclui toda a trilha de um bootcamp patrocinado (cursos, projetos, desafios e mentorias) passa pelo recrutamento da DIO e pode ser indicado às vagas da empresa parceira. Não há vaga garantida.",
+    "fonte": "https://www.dio.me/articles/como-funcionam-as-contratacoes-na-dio-por-tras-dos-programas-das-empresas-parceiras",
+    "fonteNome": "DIO"
+   }
   },
   "dio-microsoft-ai103": {
    "fonte": "https://clickpetroleoegas.com.br/microsoft-dio-5-mil-vagas-ia-mh15c-mhbb01",
@@ -129,7 +175,15 @@
    "situacao": "inscricoes",
    "tipo": "bootcamp",
    "uf": "Online",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Bootcamp da Microsoft com a DIO que prepara para a certificação de IA AI-103.",
+   "serve": "Ensina a usar serviços de IA na nuvem Microsoft Azure e prepara para a prova de certificação oficial.",
+   "ganho": [
+    "Base em IA aplicada na nuvem",
+    "Certificado da DIO",
+    "Os 250 primeiros do ranking que concluírem ganham um voucher da prova AI-103",
+    "Certificação Microsoft é bem vista no mercado de trabalho"
+   ]
   },
   "expolog-hack-2027": {
    "fonte": "https://unifor.br/-/unifor-convida-alunos-para-participar-do-maior-hackathon-de-inovacao-do-nordeste",
@@ -150,7 +204,14 @@
    "tipo": "hackathon",
    "uf": "CE",
    "visto": "2026-11-28",
-   "grupo": "hackathon"
+   "grupo": "hackathon",
+   "objetivo": "Hackathon da Expolog, feira de logística, em Fortaleza, com foco em tecnologia portuária e logística.",
+   "serve": "Equipes de nível superior criam soluções para problemas de portos e cadeias logísticas.",
+   "ganho": [
+    "Contato com o setor de logística",
+    "Desafio aplicado",
+    "Para os alunos do IFS, serve como meta futura na graduação"
+   ]
   },
   "hackademy-girls-2027": {
    "fonte": "https://www.tnh1.com.br/noticia/nid/hackathon-exclusivo-para-mulheres-abre-inscricoes-para-desenvolver-solucoes-de-impacto-em-alagoas/",
@@ -169,7 +230,14 @@
    "tipo": "hackathon",
    "uf": "AL",
    "visto": "2026-11-28",
-   "grupo": "hackathon"
+   "grupo": "hackathon",
+   "objetivo": "Hackathon exclusivo para mulheres, promovido pela Liinc e pela UFAL, em Maceió.",
+   "serve": "Incentiva meninas e mulheres a criar soluções de tecnologia e a se manter na área.",
+   "ganho": [
+    "Ambiente acolhedor para as alunas",
+    "Experiência de hackathon em equipe",
+    "Rede de contato com mulheres da tecnologia"
+   ]
   },
   "hackathon-suape-2027": {
    "fonte": "https://www.folhape.com.br/economia/terceira-edicao-do-hackathon-porto-de-suape-comeca-nesta-quinta-17-e/494624/",
@@ -188,7 +256,14 @@
    "tipo": "hackathon",
    "uf": "PE",
    "visto": "2026-11-28",
-   "grupo": "hackathon"
+   "grupo": "hackathon",
+   "objetivo": "Hackathon do Complexo Portuário de Suape, em Pernambuco.",
+   "serve": "Equipes criam soluções para desafios de meio ambiente e de engenharia portuária.",
+   "ganho": [
+    "Contato com problemas reais de um grande porto",
+    "Networking com a indústria e a logística do Nordeste",
+    "Projeto aplicado para o portfólio"
+   ]
   },
   "hackbahia-2027": {
    "fonte": "https://doity.com.br/hackbahia-2026",
@@ -207,7 +282,14 @@
    "tipo": "hackathon",
    "uf": "BA",
    "visto": "2026-11-28",
-   "grupo": "hackathon"
+   "grupo": "hackathon",
+   "objetivo": "Hackathon de um dia em Salvador para criar soluções de tecnologia em equipe.",
+   "serve": "Reúne estudantes e profissionais da Bahia para desenvolver ideias rápidas a partir de desafios propostos pela organização.",
+   "ganho": [
+    "Experiência de hackathon curto e intenso",
+    "Networking com a comunidade de tecnologia da Bahia",
+    "Projeto para o portfólio"
+   ]
   },
   "hacktech-agreste-2027": {
    "fonte": "https://www.sympla.com.br/evento/hackatech-agreste-2026/3309394",
@@ -226,7 +308,14 @@
    "tipo": "hackathon",
    "uf": "PE",
    "visto": "2026-11-28",
-   "grupo": "hackathon"
+   "grupo": "hackathon",
+   "objetivo": "Hackathon do Porto Digital e da SECTI-PE no Agreste de Pernambuco.",
+   "serve": "Leva desafios de inovação para o interior, com apoio do Sebrae e do ecossistema Tapioca Valley, em Caruaru.",
+   "ganho": [
+    "Hackathon no interior do Nordeste, com realidade parecida com a de Tobias Barreto",
+    "Contato com o Porto Digital",
+    "Projeto para o portfólio"
+   ]
   },
   "maratona-sbc-2027": {
    "fonte": "https://www.sbc.org.br/5485-2",
@@ -246,7 +335,14 @@
    "situacao": "previsto",
    "tipo": "maratona",
    "uf": "BR",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Maratona de Programação da SBC, competição de algoritmos em times de três estudantes de graduação.",
+   "serve": "É a principal competição de programação universitária do Brasil e classifica times para a final mundial do ICPC.",
+   "ganho": [
+    "Para os técnicos, os problemas antigos são ótimo material de treino",
+    "Na graduação, chance de chegar à final mundial",
+    "Alto valor no currículo de quem quer seguir em computação"
+   ]
   },
   "nasa-space-apps-2027": {
    "fonte": "https://www.spaceappschallenge.org/2026/",
@@ -269,7 +365,15 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "NE",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Hackathon mundial da NASA em que equipes criam, em um fim de semana, soluções com dados abertos de agências espaciais.",
+   "serve": "Os desafios tratam de clima, Terra, espaço e ciência. As equipes trabalham em sedes locais ou on-line e entregam o projeto com uma apresentação. Os melhores de cada sede concorrem à premiação global da NASA.",
+   "ganho": [
+    "Experiência de hackathon internacional com desafios reais da NASA",
+    "Certificado de participação da NASA",
+    "Contato com dados científicos abertos e trabalho em equipe sob prazo",
+    "Projeto para o portfólio e, se o IFS sediar, protagonismo do campus no evento"
+   ]
   },
   "obi-2027-cfobi": {
    "fonte": "https://olimpiada.ic.unicamp.br/calendario/",
@@ -291,7 +395,14 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Competição de programação da OBI exclusiva para alunas.",
+   "serve": "A CF-OBI incentiva a participação feminina na computação, com prova e premiação próprias, separadas da classificação geral da OBI.",
+   "ganho": [
+    "Ambiente de competição pensado para meninas",
+    "Certificado e chance de medalha",
+    "Estímulo para que as alunas sigam na área de tecnologia"
+   ]
   },
   "obi-2027-fase1": {
    "fonte": "https://olimpiada.ic.unicamp.br/calendario/",
@@ -313,7 +424,15 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Primeira prova da OBI, aplicada na própria escola: resolver problemas de programação dentro do tempo.",
+   "serve": "A OBI é a olimpíada de programação da SBC, organizada pela Unicamp, e serve de porta de entrada para a programação competitiva no Brasil. Os melhores colocados são convidados para a seleção da equipe que representa o país na IOI (Olimpíada Internacional de Informática). A Fase 1 seleciona quem segue para a Fase 2.",
+   "ganho": [
+    "Prática de lógica e algoritmos com problemas reais de competição",
+    "Certificado de participação",
+    "Classificação para a Fase 2",
+    "Experiência de prova com tempo marcado, útil para concursos e entrevistas técnicas"
+   ]
   },
   "obi-2027-fase2": {
    "fonte": "https://olimpiada.ic.unicamp.br/calendario/",
@@ -335,7 +454,14 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Segunda prova da OBI, só para os classificados na Fase 1.",
+   "serve": "A OBI é a olimpíada de programação da SBC, organizada pela Unicamp, e serve de porta de entrada para a programação competitiva no Brasil. Os melhores colocados são convidados para a seleção da equipe que representa o país na IOI (Olimpíada Internacional de Informática). A Fase 2 define quem vai para a fase final.",
+   "ganho": [
+    "Problemas mais difíceis, que exigem estruturas de dados e algoritmos",
+    "Vaga na Fase 3 para os melhores colocados",
+    "Destaque no currículo e no histórico do aluno"
+   ]
   },
   "obi-2027-fase3": {
    "fonte": "https://olimpiada.ic.unicamp.br/calendario/",
@@ -357,7 +483,14 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Fase final da OBI, que define os medalhistas de ouro, prata e bronze.",
+   "serve": "A OBI é a olimpíada de programação da SBC, organizada pela Unicamp, e serve de porta de entrada para a programação competitiva no Brasil. Os melhores colocados são convidados para a seleção da equipe que representa o país na IOI (Olimpíada Internacional de Informática). Os melhores da Fase 3 podem ser convidados para cursos de treinamento e para a seleção da equipe brasileira na IOI.",
+   "ganho": [
+    "Medalha nacional de ouro, prata ou bronze",
+    "Convite para cursos de treinamento de programação competitiva",
+    "Peso forte no currículo e em seleções de universidades e programas de bolsas"
+   ]
   },
   "obi-2027-inscricoes": {
    "fonte": "https://olimpiada.ic.unicamp.br/calendario/",
@@ -379,7 +512,15 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Cadastrar o IFS Tobias Barreto e inscrever os alunos na OBI, sem custo para a escola nem para o aluno.",
+   "serve": "A OBI é a olimpíada de programação da SBC, organizada pela Unicamp, e serve de porta de entrada para a programação competitiva no Brasil. Os melhores colocados são convidados para a seleção da equipe que representa o país na IOI (Olimpíada Internacional de Informática). Sem o cadastro da escola dentro do prazo, nenhum aluno do campus pode fazer a prova.",
+   "ganho": [
+    "Participar da maior olimpíada de programação do país sem sair do campus",
+    "Certificado de participação e chance de medalha",
+    "Motivo concreto para estudar lógica e algoritmos ao longo do ano",
+    "Algumas universidades, como a Unicamp, reservam vagas para medalhistas de olimpíadas científicas"
+   ]
   },
   "ocean-hackathon-salvador-2027": {
    "fonte": "https://muitainformacao.com.br/cidades/jovens-baianos-vencem-competicao-nacional-de-inovacao-e-buscam-r-110-mil-para-disputar-final-na-franca/",
@@ -398,7 +539,14 @@
    "tipo": "hackathon",
    "uf": "BA",
    "visto": "2026-11-28",
-   "grupo": "hackathon"
+   "grupo": "hackathon",
+   "objetivo": "Etapa de Salvador do Ocean Hackathon, circuito internacional sobre o mar e os oceanos.",
+   "serve": "Equipes usam dados sobre o oceano e a costa para criar soluções ligadas a meio ambiente, pesca, portos e economia do mar.",
+   "ganho": [
+    "Hackathon com ligação internacional: as vencedoras vão para a final na França",
+    "Trabalho com dados ambientais reais",
+    "Equipes com pessoas de várias áreas"
+   ]
   },
   "ohackataon-2027": {
    "fonte": "https://unifor.br/-/unifor-hub-abre-inscricoes-para-o-hackathon-da-m-dias-branco-2026",
@@ -420,7 +568,14 @@
    "tipo": "hackathon",
    "uf": "CE",
    "visto": "2026-11-28",
-   "grupo": "hackathon"
+   "grupo": "hackathon",
+   "objetivo": "Hackathon da Unifor com a M. Dias Branco, em Fortaleza, sobre desafios da indústria de alimentos.",
+   "serve": "Equipes com perfis de negócios, desenvolvimento e design propõem soluções para uma grande indústria do Nordeste.",
+   "ganho": [
+    "Desafio real de uma grande empresa",
+    "Experiência em equipe multidisciplinar",
+    "Visibilidade para a empresa organizadora"
+   ]
   },
   "one-ai-for-business-2027": {
    "fonte": "https://oracle.com/br/education/oracle-next-education",
@@ -442,7 +597,19 @@
    "situacao": "confirmado",
    "tipo": "bootcamp",
    "uf": "Online",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Programa gratuito da Oracle com a Alura sobre inteligência artificial aplicada a negócios.",
+   "serve": "Ensina a usar IA para resolver problemas de empresas e de gestão, sem exigir que a pessoa seja programadora.",
+   "ganho": [
+    "Formação gratuita em IA para negócios",
+    "Certificados da Alura",
+    "Visão de como a IA é usada nas empresas, útil para empreender ou para quem trabalha"
+   ],
+   "vagas": {
+    "texto": "As empresas parceiras do ONE se comprometem a contratar talentos do programa e divulgam vagas na plataforma EmpregaONE. Não há vaga garantida para cada aluno.",
+    "fonte": "https://www.oracle.com/br/education/oracle-next-education/partnerships/",
+    "fonteNome": "Oracle"
+   }
   },
   "one-ai-for-tech-2027": {
    "fonte": "https://oracle.com/br/education/oracle-next-education",
@@ -464,7 +631,19 @@
    "situacao": "confirmado",
    "tipo": "bootcamp",
    "uf": "Online",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Programa gratuito da Oracle com a Alura que forma desenvolvedores em inteligência artificial.",
+   "serve": "Trilha longa de programação e IA, com seleção por imersão prática e foco em empregabilidade.",
+   "ganho": [
+    "Meses de formação gratuita em plataforma paga",
+    "Certificados da Alura e preparação para certificação Oracle",
+    "Comunidade e apoio para entrar no mercado"
+   ],
+   "vagas": {
+    "texto": "As empresas parceiras do ONE se comprometem a contratar talentos do programa e divulgam vagas na plataforma EmpregaONE. Não há vaga garantida para cada aluno.",
+    "fonte": "https://www.oracle.com/br/education/oracle-next-education/partnerships/",
+    "fonteNome": "Oracle"
+   }
   },
   "porto-digital-academias-2027": {
    "fonte": "https://portaldeprefeitura.com.br/oportunidades/porto%20digital%20abre%20dezenas%20de%20vagas%20em%20cursos%20gratuitos%20de%20tecnologia/623184/",
@@ -482,7 +661,19 @@
    "situacao": "previsto",
    "tipo": "bootcamp",
    "uf": "PE",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Programa de formação do Porto Digital, no Recife, para áreas de tecnologia com falta de profissionais.",
+   "serve": "Capacita pessoas em parceria com empresas do parque tecnológico, aproximando a formação das vagas abertas.",
+   "ganho": [
+    "Formação ligada a empresas reais do Porto Digital",
+    "Contato com o maior parque tecnológico do Nordeste",
+    "Entrevistas com empresas parceiras ao fim da formação"
+   ],
+   "vagas": {
+    "texto": "Os participantes podem ter entrevistas com as empresas parceiras e entrar em processos seletivos para vagas futuras.",
+    "fonte": "https://portaldeprefeitura.com.br/oportunidades/porto-digital-abre-dezenas-de-vagas-em-cursos-gratuitos-de-tecnologia/623184/",
+    "fonteNome": "Portal de Prefeitura (02/06/2026)"
+   }
   },
   "santander-bootcamp-2027": {
    "fonte": "https://convergenciadigital.com.br/?p=50268",
@@ -501,7 +692,14 @@
    "situacao": "previsto",
    "tipo": "bootcamp",
    "uf": "Online",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Bootcamp gratuito do Santander com a DIO, com milhares de bolsas por edição.",
+   "serve": "Trilhas de programação e IA com projetos práticos e certificado, abertas a iniciantes.",
+   "ganho": [
+    "Formação gratuita com certificado",
+    "Projetos para o portfólio no GitHub",
+    "Visibilidade para empresas do setor financeiro"
+   ]
   },
   "sergipetec-hackathon": {
    "fonte": "https://www.sympla.com.br/hackathon-melhorai---melhorando-a-educacao-ao-nosso-redor__2664928",
@@ -524,7 +722,14 @@
    "tipo": "hackathon",
    "uf": "SE",
    "visto": "2026-11-28",
-   "grupo": "hackathon"
+   "grupo": "hackathon",
+   "objetivo": "Hackathon do SergipeTec com tema em educação, aberto a estudantes de Sergipe.",
+   "serve": "Equipes de estudantes criam soluções de tecnologia para melhorar a educação, no parque tecnológico do estado.",
+   "ganho": [
+    "Hackathon próximo e com perfil de público parecido com o dos alunos do IFS",
+    "Contato com o parque tecnológico de Sergipe",
+    "Projeto para o portfólio"
+   ]
   },
   "spaceapps-2027-registro": {
    "fonte": "https://internshala.com/competitions/nasa-international-space-apps-challenge-2026-registration/",
@@ -547,7 +752,14 @@
    "situacao": "previsto",
    "tipo": "hackathon",
    "uf": "Online",
-   "visto": "2026-11-28"
+   "visto": "2026-11-28",
+   "objetivo": "Abertura das inscrições do NASA Space Apps Challenge, quando a equipe se cadastra e escolhe a sede local.",
+   "serve": "É o momento de formar as equipes, escolher a sede (ou o evento virtual) e começar a estudar os desafios assim que forem liberados.",
+   "ganho": [
+    "Tempo para montar a equipe com calma",
+    "Acesso antecipado aos desafios e aos dados da NASA",
+    "Mais preparo, e por isso mais chance de um bom resultado no fim de semana do hackathon"
+   ]
   },
   "hackathon-ifs-aracaju-2027": {
    "regiao": "nordeste",
@@ -569,7 +781,15 @@
    "idade": "sem limite informado na notícia; ver edital",
    "nota": "Exclusivo da comunidade IFS, o mais próximo dos seus alunos. Prêmios 2026: R$ 8 mil (médio: R$ 900/600/500). Confirmar se o subsequente entra na categoria médio.",
    "fonte": "https://www.ifs.edu.br/ultimas-noticias/195-inovacao/13017-hackathon-do-ifs-tera-r-8-mil-em-premios-para-solucoes-voltadas-ao-centro-de-aracaju.html",
-   "fonteNome": "IFS"
+   "fonteNome": "IFS",
+   "objetivo": "Hackathon do IFS com a CDL e o Sebrae para criar soluções para o comércio do Centro de Aracaju.",
+   "serve": "As equipes do IFS propõem ideias e protótipos para problemas reais de comerciantes, com trilha on-line e final presencial.",
+   "ganho": [
+    "Hackathon exclusivo da comunidade IFS, com categoria própria para o ensino médio",
+    "Prêmios em dinheiro para os primeiros colocados",
+    "Contato com comerciantes, o Sebrae e o ecossistema de Aracaju",
+    "Projeto com problema real para o portfólio"
+   ]
   },
   "inovathon-se-2027": {
    "regiao": "nordeste",
@@ -590,7 +810,14 @@
    "idade": "18 anos completos até a inscrição",
    "nota": "Só graduação: não serve ao médio nem ao subsequente.",
    "fonte": "https://fapitec.se.gov.br/wp-content/uploads/2026/09/EDITAL-12-2026-INOVATHON-SE.pdf",
-   "fonteNome": "Fapitec/SE"
+   "fonteNome": "Fapitec/SE",
+   "objetivo": "Maratona de inovação da Fapitec, em Sergipe, para estudantes de graduação.",
+   "serve": "Equipes propõem soluções para desafios do estado em uma maratona curta durante a feira de ciência e tecnologia.",
+   "ganho": [
+    "Experiência de maratona de inovação",
+    "Contato com a Fapitec, que financia pesquisa e inovação em Sergipe",
+    "Para os alunos do IFS, serve como meta futura, quando estiverem na graduação"
+   ]
   },
   "educkathon-se-2027": {
    "regiao": "nordeste",
@@ -611,7 +838,14 @@
    "idade": "não informada na notícia; ver edital",
    "nota": "Restrito à rede ESTADUAL: alunos do IFS (federal) provavelmente não são elegíveis, vale confirmar no edital. Categorias Ideação e Programação.",
    "fonte": "https://seduc.se.gov.br/governo-de-sergipe-abre-inscricoes-para-o-educkathon-2026/",
-   "fonteNome": "Seduc/SE"
+   "fonteNome": "Seduc/SE",
+   "objetivo": "Hackathon de educação da Secretaria de Educação de Sergipe para a rede pública estadual.",
+   "serve": "Estudantes e professores criam soluções para problemas das escolas, em categorias de ideação e de programação.",
+   "ganho": [
+    "Projeto voltado à realidade da escola pública",
+    "Participação em equipe com professor orientador",
+    "Para o IFS, serve de referência de formato, pois a participação deve ser restrita à rede estadual"
+   ]
   },
   "hack-ia-2027": {
    "regiao": "nordeste",
@@ -630,7 +864,14 @@
    "idade": "não informada; confirmar com a organização",
    "nota": "A 2ª edição terminou com o Demo Day de 03/12/2026 (Aracaju). Data da próxima é estimativa pela edição anterior; acompanhar Innovation Hub UFS e SergipeTec.",
    "fonte": "https://sergipetec.org.br/sergipetec-e-parceiro-da-segunda-edicao-do-hack-ia-2026-que-incentiva-solucoes-inovadoras-com-inteligencia-artificial/",
-   "fonteNome": "SergipeTec"
+   "fonteNome": "SergipeTec",
+   "objetivo": "Hackathon de inteligência artificial do Innovation Hub da UFS com o SergipeTec e o Sebrae.",
+   "serve": "As equipes desenvolvem soluções com IA ao longo de algumas semanas e apresentam no Demo Day, em Aracaju.",
+   "ganho": [
+    "Prática com IA em projeto real",
+    "Apresentação para avaliadores e empresas no Demo Day",
+    "Conexão com o ecossistema de inovação de Sergipe"
+   ]
   },
   "dio-aws-ciberseguranca": {
    "grupo": "bootcamp",
@@ -640,7 +881,7 @@
    "uf": "Online",
    "local": "On-line",
    "situacao": "inscricoes",
-   "quando": "on-line, no próprio ritmo; inscrições até 31/12/2026",
+   "quando": "no próprio ritmo; inscrições até 31/12/2026",
    "ordem": "2026-12-31",
    "inscricoes": "até 31/12/2026, na DIO (5 mil bolsas)",
    "publico": "não exige conhecimento prévio; indicado para quem está começando em segurança da informação",
@@ -649,7 +890,15 @@
    "nota": "Casa com Segurança da Informação; a página da DIO mostra contador de vagas gratuitas, então vale se inscrever logo (dio.me/bootcamp/aws-ciberseguranca).",
    "fonte": "https://catracalivre.com.br/educacao/dio-abre-15-mil-bolsas-gratuitas-em-cursos-de-ciberseguranca-ia-e-dados/",
    "fonteNome": "Catraca Livre (08/12/2026), com link para a DIO",
-   "visto": "2026-12-14"
+   "visto": "2026-12-14",
+   "objetivo": "Bootcamp gratuito da AWS com a DIO sobre cibersegurança, para quem está começando na área.",
+   "serve": "Apresenta os fundamentos de segurança da informação e de proteção de ambientes na nuvem AWS.",
+   "ganho": [
+    "Introdução prática a segurança na nuvem",
+    "Certificado da DIO",
+    "Complemento direto da disciplina de Segurança da Informação",
+    "Primeiro passo para certificações de segurança e de AWS"
+   ]
   },
   "dio-bradesco-agentes-ia": {
    "grupo": "bootcamp",
@@ -659,7 +908,7 @@
    "uf": "Online",
    "local": "On-line",
    "situacao": "inscricoes",
-   "quando": "55 h, on-line; inscrições até 31/12/2026",
+   "quando": "55 h; inscrições até 31/12/2026",
    "ordem": "2026-12-31",
    "inscricoes": "até 31/12/2026, na DIO (5 mil bolsas)",
    "publico": "não exige conhecimento prévio; indicado para quem está começando em programação e IA",
@@ -668,7 +917,209 @@
    "nota": "Introdução prática a agentes de IA (dio.me/bootcamp/bradesco-agentes-de-ia-do-zero-a-pratica).",
    "fonte": "https://catracalivre.com.br/educacao/dio-abre-15-mil-bolsas-gratuitas-em-cursos-de-ciberseguranca-ia-e-dados/",
    "fonteNome": "Catraca Livre (08/12/2026), com link para a DIO",
-   "visto": "2026-12-14"
+   "visto": "2026-12-14",
+   "objetivo": "Bootcamp gratuito do Bradesco com a DIO para criar agentes de inteligência artificial do zero.",
+   "serve": "Ensina, com projetos, como montar agentes de IA que executam tarefas, um dos temas mais procurados hoje no mercado.",
+   "ganho": [
+    "Contato prático com IA generativa e agentes",
+    "Certificado da DIO (55 h)",
+    "Projeto de IA para o portfólio"
+   ]
+  },
+  "samsung-ocean-online": {
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "visto": "2026-12-19",
+   "grupo": "online",
+   "tipo": "evento",
+   "nome": "Samsung Ocean: aulas e workshops on-line",
+   "situacao": "previsto",
+   "quando": "agenda mensal; em 2026, a de janeiro foi de 14 a 30/01",
+   "ordem": "2027-01-14",
+   "inscricoes": "a cada mês, em oceanbrasil.com ou no app Samsung Ocean, enquanto houver vagas",
+   "publico": "pessoas de todo o Brasil, sem custo",
+   "niveis": [
+    "subsequente",
+    "superior"
+   ],
+   "idade": "mais de 18 anos (regra da agenda de janeiro de 2026)",
+   "nota": "A agenda de dezembro de 2026 terminou em 17/12; a de janeiro costuma sair na primeira quinzena. Aulas curtas, com certificado para quem conclui.",
+   "fonte": "https://news.samsung.com/br/samsung-ocean-abre-ultima-agenda-mensal-de-2026-com-atividades-gratuitas-para-capacitacao-em-tecnologia",
+   "fonteNome": "Samsung Newsroom (30/11/2026)",
+   "objetivo": "Programa da Samsung com aulas e workshops gratuitos de tecnologia, ao vivo e on-line, todo mês.",
+   "serve": "Oferece aulas curtas sobre IA, programação, IoT, games, UX, metodologias ágeis e saúde digital, para pessoas de todo o Brasil.",
+   "ganho": [
+    "Aulas rápidas sobre temas variados, para testar áreas antes de se aprofundar",
+    "Certificado de participação para quem conclui",
+    "Assuntos que complementam as disciplinas do curso, como Python, JavaScript e Docker"
+   ]
+  },
+  "rocketseat-nlw-2027": {
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "visto": "2026-12-19",
+   "grupo": "online",
+   "tipo": "evento",
+   "nome": "NLW: Next Level Week (Rocketseat)",
+   "situacao": "previsto",
+   "quando": "~abril (2026: inscrições até 12/04)",
+   "ordem": "2027-04-12",
+   "inscricoes": "gratuitas, em rocketseat.com.br/nlw (em 2026 até 12/04)",
+   "publico": "trilhas para iniciante, intermediário e avançado",
+   "niveis": [],
+   "idade": "a confirmar no edital",
+   "nota": "Semana de aulas práticas on-line; em 2026 o tema foi IA no desenvolvimento, com trilha de HTML/CSS/JS para iniciantes.",
+   "fonte": "https://catracalivre.com.br/educacao/rocketseat-abre-inscricoes-para-curso-gratuito-de-programacao-com-ia/",
+   "fonteNome": "Catraca Livre (25/03/2026)",
+   "objetivo": "Semana gratuita da Rocketseat em que o aluno constrói um projeto completo de programação, do zero, com aulas on-line.",
+   "serve": "Ensina na prática, em poucos dias, tecnologias usadas no mercado, com trilhas por nível e comunidade para tirar dúvidas.",
+   "ganho": [
+    "Projeto pronto para o portfólio e o GitHub",
+    "Certificado de participação",
+    "Trilha para iniciantes, boa para quem está no 1º ano",
+    "Contato com uma das maiores comunidades de programação do Brasil"
+   ]
+  },
+  "alura-imersoes": {
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "visto": "2026-12-19",
+   "grupo": "online",
+   "tipo": "evento",
+   "nome": "Imersões gratuitas da Alura",
+   "situacao": "previsto",
+   "quando": "várias por ano; a última foi de 26/10 a 03/11/2026 (Engenharia de Software com IA, com o Google)",
+   "ordem": "2027-10-26",
+   "inscricoes": "gratuitas, em alura.com.br/imersao, enquanto a imersão estiver aberta",
+   "publico": "qualquer pessoa; algumas imersões pedem base em programação",
+   "niveis": [
+    "medio",
+    "subsequente",
+    "superior"
+   ],
+   "idade": "sem limite de idade; menor de 18 precisa que o responsável esteja ciente",
+   "nota": "A Alura abre imersões de poucos dias ao longo do ano (dados com Python, front-end, IA). A data aqui é só a da última; o radar avisa quando abrir a próxima.",
+   "fonte": "https://www.alura.com.br/imersao-engenharia-dados",
+   "fonteNome": "Alura",
+   "objetivo": "Semanas curtas e gratuitas da Alura, com aulas on-line e um projeto prático no fim.",
+   "serve": "Em 4 ou 5 aulas, o aluno aprende um tema do zero (dados, front-end, IA) e entrega um projeto guiado.",
+   "ganho": [
+    "Certificado de participação",
+    "Projeto prático para o portfólio",
+    "Bom aquecimento para o programa ONE (Oracle + Alura)"
+   ]
+  },
+  "hackout-2027": {
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "visto": "2026-12-19",
+   "grupo": "hackathon",
+   "tipo": "hackathon",
+   "nome": "HackOut! (BranchOut! Veritas)",
+   "situacao": "inscricoes",
+   "quando": "projetos de 1 a 31/01/2027; premiação em fevereiro",
+   "ordem": "2027-01-31",
+   "inscricoes": "abertas no Devpost e no formulário da BranchOut!; entrega até 31/01/2027, 23h59 (horário de Nova York)",
+   "publico": "só estudantes do ensino médio, equipes de 2 a 4",
+   "niveis": [
+    "medio"
+   ],
+   "idade": "13 a 18 anos; menor de 18 precisa de consentimento do responsável",
+   "nota": "Gratuito, com workshops ao vivo no Zoom em janeiro. Tema \"Technology for Good\"; US$ 3.000 em prêmios. O evento é em inglês, então a equipe precisa de pelo menos um aluno que leia bem inglês.",
+   "fonte": "https://hackout-branchout.devpost.com/",
+   "fonteNome": "Devpost",
+   "objetivo": "Hackathon on-line internacional para alunos do ensino médio criarem tecnologia com impacto social.",
+   "serve": "As equipes passam janeiro construindo um projeto em uma de cinco áreas (finanças, saúde, sustentabilidade, estilo de vida ou computação quântica), com oficinas ao vivo.",
+   "ganho": [
+    "Experiência de hackathon internacional sem sair de casa",
+    "Chance de prêmio em dólar",
+    "Projeto e vídeo em inglês para o portfólio",
+    "Prática de inglês técnico"
+   ]
+  },
+  "united-hacks-v8": {
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "visto": "2026-12-19",
+   "grupo": "hackathon",
+   "tipo": "hackathon",
+   "nome": "United Hacks V8 (Hack United)",
+   "situacao": "confirmado",
+   "quando": "8 a 10/01/2027, fim de semana on-line",
+   "ordem": "2027-01-08",
+   "inscricoes": "no Devpost até o início do evento",
+   "publico": "só estudantes; equipe de 1 pessoa ou mais",
+   "niveis": [],
+   "idade": "13 anos ou mais",
+   "nota": "Gratuito, com trilha de tema livre e trilha temática. Entrega: repositório público e vídeo de 2 a 5 minutos. O evento é em inglês, então a equipe precisa de pelo menos um aluno que leia bem inglês.",
+   "fonte": "https://unitedhacksv8.devpost.com/",
+   "fonteNome": "Devpost",
+   "objetivo": "Hackathon on-line internacional de fim de semana para estudantes a partir de 13 anos.",
+   "serve": "Em 48 horas, cada equipe cria um projeto de software do zero e o apresenta em vídeo.",
+   "ganho": [
+    "Primeira experiência de hackathon em formato curto",
+    "Prêmios e brindes para participantes",
+    "Projeto publicado no GitHub",
+    "Prática de inglês técnico"
+   ]
+  },
+  "unihacks-2027": {
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "visto": "2026-12-19",
+   "grupo": "hackathon",
+   "tipo": "hackathon",
+   "nome": "UniHacks (VidOpt)",
+   "situacao": "inscricoes",
+   "quando": "entregas até 25/01/2027",
+   "ordem": "2027-01-25",
+   "inscricoes": "no Devpost; prazo final 25/01/2027, 17h (horário de Nova York)",
+   "publico": "só estudantes",
+   "niveis": [],
+   "idade": "13 a 18 anos",
+   "nota": "Temas: educação de meninas, adaptação às mudanças climáticas, ar limpo e reciclagem. Tem prêmio para protótipo com hardware. O evento é em inglês, então a equipe precisa de pelo menos um aluno que leia bem inglês.",
+   "fonte": "https://unihacks-youth.devpost.com/",
+   "fonteNome": "Devpost",
+   "objetivo": "Hackathon on-line internacional para jovens de 13 a 18 anos criarem protótipos para problemas sociais e ambientais.",
+   "serve": "As equipes desenvolvem, no próprio ritmo até o prazo, um protótipo de software ou hardware sobre um dos quatro temas.",
+   "ganho": [
+    "Projeto com impacto social para o portfólio",
+    "Prêmio específico para hardware, bom para quem usa Arduino",
+    "Prática de inglês técnico"
+   ]
+  },
+  "teens-in-ai-2027": {
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "visto": "2026-12-19",
+   "grupo": "hackathon",
+   "tipo": "hackathon",
+   "nome": "Teens in AI Global Challenge",
+   "situacao": "inscricoes",
+   "quando": "entregas até 15/02/2027",
+   "ordem": "2027-02-15",
+   "inscricoes": "no Devpost e no formulário do Teens in AI; prazo 15/02/2027",
+   "publico": "só estudantes, equipes de 1 a 5",
+   "niveis": [],
+   "idade": "13 anos ou mais",
+   "nota": "Projetos com IA como parte central, repositório público no GitHub e vídeo de 2 a 5 minutos. Prêmios não monetários e certificado para projeto válido. O evento é em inglês, então a equipe precisa de pelo menos um aluno que leia bem inglês.",
+   "fonte": "https://teens-in-ai.devpost.com/",
+   "fonteNome": "Devpost",
+   "objetivo": "Desafio on-line internacional para estudantes criarem soluções com inteligência artificial para problemas reais.",
+   "serve": "Os projetos entram em uma de nove trilhas, como educação, saúde, sustentabilidade e ética em IA.",
+   "ganho": [
+    "Projeto de IA para o portfólio",
+    "Certificado de participação para projeto válido",
+    "Cursos e e-books de IA gratuitos para participantes",
+    "Prática de inglês técnico"
+   ]
   }
  }
 }
