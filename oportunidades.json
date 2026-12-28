@@ -1,7 +1,7 @@
 {
  "monitor": {
-  "ultima": "2026-12-21",
-  "resumo": "40 itens; calendário da OBI 2027 ainda não saiu; data do Space Apps 2027 não anunciada, mas o formulário de interesse para Local Lead 2027 já está no ar (item novo); nenhum hackathon novo no Nordeste; Avanti 2027 ainda sem edital; bolsas do bootcamp AWS Cibersegurança podem ter esgotado",
+  "ultima": "2026-12-28",
+  "resumo": "41 itens; 1 bootcamp novo (AI Centric .NET, DIO); Avanti sem ciclo de dezembro, item passou para abril/2027 (exige graduação); calendário da OBI 2027 ainda não saiu; Space Apps 2027 sem data e Local Lead ainda fechado; nenhum hackathon novo no Nordeste; bootcamps AWS Cibersegurança e Bradesco fecham em 31/12",
   "proxima": "segunda-feira"
  },
  "oportunidades": {
@@ -31,25 +31,25 @@
    ]
   },
   "avanti-bootcamp-2027": {
-   "fonte": "https://revistakdea360.com.br/noticia/39568/instituto-atlantico-abre-o-ciclo-do-avanti-bootcamp-2026-com-inscricoes-ate-o-dia-23-de-dezembro",
-   "fonteNome": "Revista Kdea 360",
+   "fonte": "https://lp.atlanticoavanti.com.br/bootcamp",
+   "fonteNome": "Atlântico Avanti (página do Bootcamp, ciclo 2026.2)",
    "grupo": "bootcamp",
-   "idade": "a confirmar; o público é universitário ou profissional em início de carreira",
-   "inscricoes": "novo ciclo deve abrir em dezembro; 2º ciclo costuma abrir ~abril/maio",
+   "idade": "18 anos ou mais",
+   "inscricoes": "ciclo 2027.1 não publicado até 28/12/2026; se seguir 2026, o próximo abre ~abril (14 a 28/04 em 2026)",
    "local": "On-line, aulas ao vivo (Instituto Atlântico, Fortaleza/CE)",
    "niveis": [
     "superior"
    ],
    "nome": "Avanti Bootcamp (Instituto Atlântico, Fortaleza)",
-   "nota": "80h on-line em 8 semanas; certificado com 75% de presença. Até 21/12/2026 o ciclo 2027 ainda não tinha sido divulgado; se seguir o calendário anterior, as inscrições fecham perto de 23/12.",
-   "ordem": "2026-12-23",
-   "publico": "universitários e profissionais em início de carreira (confira se aceita técnico)",
-   "quando": "1º ciclo: inscrições ~dezembro, aulas ~fim de janeiro (ciclo 2026: inscrições até 23/12/2025, aulas 29/01/2026)",
+   "nota": "Não serve ao Integrado nem ao Subsequente (exige graduação em curso). 80h on-line; certificado com 75% de presença e média 7. O ciclo de dezembro, que ocorreu em 2025, não foi divulgado neste ano.",
+   "ordem": "2027-04-14",
+   "publico": "18+; exige matrícula ativa em graduação (bacharelado, licenciatura ou tecnólogo); aulas ao vivo às quartas 19h–21h e sábados 9h–12h; computador com internet; gratuito; 424 vagas (140 afirmativas) no ciclo 2026.2; o ciclo 2026.2 não teve estágio",
+   "quando": "ciclo 2027 ainda não divulgado; em 2026 o 2º ciclo teve inscrições de 14 a 28/04 e aulas de 16/06 a 15/08",
    "regiao": "online",
    "situacao": "previsto",
    "tipo": "bootcamp",
    "uf": "CE",
-   "visto": "2026-12-21",
+   "visto": "2026-12-28",
    "objetivo": "Bootcamp gratuito do Instituto Atlântico (Fortaleza), com aulas ao vivo on-line.",
    "serve": "Forma pessoas em várias trilhas de tecnologia, ligadas às demandas de um instituto de pesquisa e inovação.",
    "ganho": [
@@ -175,7 +175,7 @@
    "situacao": "inscricoes",
    "tipo": "bootcamp",
    "uf": "Online",
-   "visto": "2026-12-21",
+   "visto": "2026-12-28",
    "objetivo": "Bootcamp da Microsoft com a DIO que prepara para a certificação de IA AI-103.",
    "serve": "Ensina a usar serviços de IA na nuvem Microsoft Azure e prepara para a prova de certificação oficial.",
    "ganho": [
@@ -887,10 +887,10 @@
    "publico": "não exige conhecimento prévio; indicado para quem está começando em segurança da informação",
    "niveis": [],
    "idade": "a confirmar no edital",
-   "nota": "Casa com Segurança da Informação. Em 21/12/2026 a página da DIO exibia \"Vagas gratuitas preenchidas\": confira se ainda há bolsa antes de indicar aos alunos (dio.me/bootcamp/aws-ciberseguranca).",
+   "nota": "Casa com Segurança da Informação. Em 28/12/2026 a página da DIO ainda mostrava ao mesmo tempo \"Vagas gratuitas preenchidas\" e o botão \"Matricule-se grátis\": confira se ainda há bolsa (dio.me/bootcamp/aws-ciberseguranca). A página não traz o prazo; o 31/12 vem da Catraca Livre.",
    "fonte": "https://catracalivre.com.br/educacao/dio-abre-15-mil-bolsas-gratuitas-em-cursos-de-ciberseguranca-ia-e-dados/",
    "fonteNome": "Catraca Livre (08/12/2026), com link para a DIO",
-   "visto": "2026-12-21",
+   "visto": "2026-12-28",
    "objetivo": "Bootcamp gratuito da AWS com a DIO sobre cibersegurança, para quem está começando na área.",
    "serve": "Apresenta os fundamentos de segurança da informação e de proteção de ambientes na nuvem AWS.",
    "ganho": [
@@ -914,10 +914,10 @@
    "publico": "não exige conhecimento prévio; indicado para quem está começando em programação e IA",
    "niveis": [],
    "idade": "a confirmar no edital",
-   "nota": "Introdução prática a agentes de IA (dio.me/bootcamp/bradesco-agentes-de-ia-do-zero-a-pratica).",
+   "nota": "Introdução prática a agentes de IA (dio.me/bootcamp/bradesco-agentes-de-ia-do-zero-a-pratica). Mais de 5,2 mil já garantiram bolsa (de 5 mil anunciadas): confira se ainda há vaga. A página não traz o prazo; o 31/12 vem da Catraca Livre.",
    "fonte": "https://catracalivre.com.br/educacao/dio-abre-15-mil-bolsas-gratuitas-em-cursos-de-ciberseguranca-ia-e-dados/",
    "fonteNome": "Catraca Livre (08/12/2026), com link para a DIO",
-   "visto": "2026-12-14",
+   "visto": "2026-12-28",
    "objetivo": "Bootcamp gratuito do Bradesco com a DIO para criar agentes de inteligência artificial do zero.",
    "serve": "Ensina, com projetos, como montar agentes de IA que executam tarefas, um dos temas mais procurados hoje no mercado.",
    "ganho": [
@@ -1145,6 +1145,33 @@
     "Hackathon da NASA no próprio campus",
     "Participação dos alunos sem custo de viagem",
     "Visibilidade do curso de Informática do IFS Tobias Barreto"
+   ]
+  },
+  "dio-deal-ai-centric-net": {
+   "grupo": "bootcamp",
+   "nome": "Bootcamp AI Centric .NET (Deal Group + DIO)",
+   "tipo": "bootcamp",
+   "regiao": "online",
+   "uf": "Online",
+   "local": "On-line",
+   "situacao": "inscricoes",
+   "quando": "inscrições abertas em dez/2026; prazo não informado na fonte",
+   "ordem": "2027-01-15",
+   "inscricoes": "abertas na DIO enquanto houver bolsa (5 mil; mais de 4,6 mil já garantidas em 26/12)",
+   "publico": "gratuito (bolsa integral); não exige experiência; a página indica para quem tem base em programação e quer começar em back-end .NET; escolaridade não informada na fonte; vagas limitadas a 5 mil bolsas",
+   "niveis": [],
+   "idade": "a confirmar no edital",
+   "nota": "Back-end com C#/.NET e IA, 10 módulos. Bom para o Subsequente que já viu lógica de programação; as bolsas estão perto de acabar.",
+   "fonte": "https://www.dio.me/bootcamp/deal-group-ai-centric-net",
+   "fonteNome": "DIO (com matéria do Startupi de 12/12/2026)",
+   "visto": "2026-12-28",
+   "objetivo": "Bootcamp gratuito do Deal Group com a DIO sobre desenvolvimento back-end em .NET com inteligência artificial.",
+   "serve": "Ensina a criar aplicações back-end em C#/.NET usando ferramentas de IA, com projetos práticos.",
+   "ganho": [
+    "Bolsa integral em plataforma paga",
+    "Certificado da DIO",
+    "Projeto de back-end para o portfólio",
+    "Contato com uma stack muito usada em empresas"
    ]
   }
  }
