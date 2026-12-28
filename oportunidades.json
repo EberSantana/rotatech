@@ -1,7 +1,7 @@
 {
  "monitor": {
   "ultima": "2026-12-28",
-  "resumo": "41 itens; 1 bootcamp novo (AI Centric .NET, DIO); Avanti sem ciclo de dezembro, item passou para abril/2027 (exige graduação); calendário da OBI 2027 ainda não saiu; Space Apps 2027 sem data e Local Lead ainda fechado; nenhum hackathon novo no Nordeste; bootcamps AWS Cibersegurança e Bradesco fecham em 31/12",
+  "resumo": "41 itens; 1 bootcamp novo (AI Centric .NET, DIO); Avanti sem ciclo de dezembro, item passou para abril/2027 (exige graduação); calendário da OBI 2027 ainda não saiu; Space Apps 2027 sem data e Local Lead ainda fechado; Oracle ONE AI For Tech com inscrições de 20/01 a 27/02/2027 (18+); nenhum hackathon novo no Nordeste; bootcamps AWS Cibersegurança e Bradesco fecham em 31/12",
   "proxima": "segunda-feira"
  },
  "oportunidades": {
@@ -395,7 +395,7 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28",
+   "visto": "2026-12-28",
    "objetivo": "Competição de programação da OBI exclusiva para alunas.",
    "serve": "A CF-OBI incentiva a participação feminina na computação, com prova e premiação próprias, separadas da classificação geral da OBI.",
    "ganho": [
@@ -424,7 +424,7 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28",
+   "visto": "2026-12-28",
    "objetivo": "Primeira prova da OBI, aplicada na própria escola: resolver problemas de programação dentro do tempo.",
    "serve": "A OBI é a olimpíada de programação da SBC, organizada pela Unicamp, e serve de porta de entrada para a programação competitiva no Brasil. Os melhores colocados são convidados para a seleção da equipe que representa o país na IOI (Olimpíada Internacional de Informática). A Fase 1 seleciona quem segue para a Fase 2.",
    "ganho": [
@@ -454,7 +454,7 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28",
+   "visto": "2026-12-28",
    "objetivo": "Segunda prova da OBI, só para os classificados na Fase 1.",
    "serve": "A OBI é a olimpíada de programação da SBC, organizada pela Unicamp, e serve de porta de entrada para a programação competitiva no Brasil. Os melhores colocados são convidados para a seleção da equipe que representa o país na IOI (Olimpíada Internacional de Informática). A Fase 2 define quem vai para a fase final.",
    "ganho": [
@@ -483,7 +483,7 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28",
+   "visto": "2026-12-28",
    "objetivo": "Fase final da OBI, que define os medalhistas de ouro, prata e bronze.",
    "serve": "A OBI é a olimpíada de programação da SBC, organizada pela Unicamp, e serve de porta de entrada para a programação competitiva no Brasil. Os melhores colocados são convidados para a seleção da equipe que representa o país na IOI (Olimpíada Internacional de Informática). Os melhores da Fase 3 podem ser convidados para cursos de treinamento e para a seleção da equipe brasileira na IOI.",
    "ganho": [
@@ -512,7 +512,7 @@
    "situacao": "previsto",
    "tipo": "olimpiada",
    "uf": "BR",
-   "visto": "2026-11-28",
+   "visto": "2026-12-28",
    "objetivo": "Cadastrar o IFS Tobias Barreto e inscrever os alunos na OBI, sem custo para a escola nem para o aluno.",
    "serve": "A OBI é a olimpíada de programação da SBC, organizada pela Unicamp, e serve de porta de entrada para a programação competitiva no Brasil. Os melhores colocados são convidados para a seleção da equipe que representa o país na IOI (Olimpíada Internacional de Informática). Sem o cadastro da escola dentro do prazo, nenhum aluno do campus pode fazer a prova.",
    "ganho": [
@@ -578,11 +578,11 @@
    ]
   },
   "one-ai-for-business-2027": {
-   "fonte": "https://oracle.com/br/education/oracle-next-education",
+   "fonte": "https://www.oracle.com/br/education/oracle-next-education/",
    "fonteNome": "Oracle ONE",
    "grupo": "bootcamp",
    "idade": "18 anos ou mais",
-   "inscricoes": "pré-inscrição no site da Oracle",
+   "inscricoes": "de 01/07 a 15/08/2027, no site da Oracle ONE",
    "local": "On-line",
    "niveis": [
     "subsequente",
@@ -590,14 +590,14 @@
    ],
    "nome": "ONE AI For Business (Oracle + Alura)",
    "nota": "IA aplicada a negócios; serve ao Subsequente e a quem já tem 18 anos.",
-   "ordem": "2027-08-01",
-   "publico": "18+, gratuito",
-   "quando": "2º semestre de 2027, 2 meses",
+   "ordem": "2027-08-15",
+   "publico": "18 anos ou mais; gratuito e on-line; não exige conhecimento prévio em tecnologia; exige computador com internet e pelo menos 4 h por dia de estudo",
+   "quando": "inscrições de 01/07 a 15/08/2027; formação on-line de 2 meses (132 h)",
    "regiao": "online",
    "situacao": "confirmado",
    "tipo": "bootcamp",
    "uf": "Online",
-   "visto": "2026-11-28",
+   "visto": "2026-12-28",
    "objetivo": "Programa gratuito da Oracle com a Alura sobre inteligência artificial aplicada a negócios.",
    "serve": "Ensina a usar IA para resolver problemas de empresas e de gestão, sem exigir que a pessoa seja programadora.",
    "ganho": [
@@ -612,26 +612,26 @@
    }
   },
   "one-ai-for-tech-2027": {
-   "fonte": "https://oracle.com/br/education/oracle-next-education",
+   "fonte": "https://www.oracle.com/br/education/oracle-next-education/",
    "fonteNome": "Oracle ONE",
    "grupo": "bootcamp",
    "idade": "18 anos ou mais (aluno do Integrado só se já tiver 18)",
-   "inscricoes": "pré-inscrição aberta no site da Oracle para receber avisos",
+   "inscricoes": "de 20/01 a 27/02/2027, no site da Oracle ONE",
    "local": "On-line",
    "niveis": [
     "subsequente",
     "superior"
    ],
    "nome": "ONE AI For Tech (Oracle + Alura)",
-   "nota": "Trilha de IA para quem desenvolve. Seleção por imersão prática.",
-   "ordem": "2027-02-01",
-   "publico": "18+, gratuito",
-   "quando": "1º semestre de 2027, 6 meses",
+   "nota": "Trilha de IA para quem desenvolve, encerrada com um hackathon nacional. Serve ao Subsequente e a alunos do Integrado que já tenham 18 anos.",
+   "ordem": "2027-02-27",
+   "publico": "18 anos ou mais; gratuito e on-line; não exige conhecimento prévio em tecnologia; exige computador com internet e pelo menos 4 h por dia de estudo; seleção com imersão prática",
+   "quando": "inscrições de 20/01 a 27/02/2027; formação on-line de 6 meses (253 h)",
    "regiao": "online",
    "situacao": "confirmado",
    "tipo": "bootcamp",
    "uf": "Online",
-   "visto": "2026-11-28",
+   "visto": "2026-12-28",
    "objetivo": "Programa gratuito da Oracle com a Alura que forma desenvolvedores em inteligência artificial.",
    "serve": "Trilha longa de programação e IA, com seleção por imersão prática e foco em empregabilidade.",
    "ganho": [
@@ -1138,7 +1138,7 @@
    "nota": "Para sediar no IFS Tobias Barreto: preencha já o formulário de interesse de 2027 para ser avisado quando a candidatura abrir.",
    "fonte": "https://spaceappschallenge.org/host-an-event",
    "fonteNome": "NASA Space Apps (página Host an Event)",
-   "visto": "2026-12-21",
+   "visto": "2026-12-28",
    "objetivo": "Candidatura para organizar uma sede local oficial do NASA Space Apps Challenge.",
    "serve": "Permite que o campus receba o hackathon presencialmente, sem os alunos precisarem viajar para Aracaju ou Salvador.",
    "ganho": [
